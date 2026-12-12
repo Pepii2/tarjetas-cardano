@@ -1,0 +1,70 @@
+filters:
+  and:
+    - file.inFolder("04 - Ejecución")
+    - file.ext == "md"
+    - rol != null
+properties:
+  file.name:
+    displayName: Tarea
+  note.estado:
+    displayName: Estado
+  note.etapa:
+    displayName: Etapa
+  note.rol:
+    displayName: Rol
+  note.depende:
+    displayName: Requiere
+views:
+  - type: table
+    name: Todas
+    order:
+      - file.name
+      - estado
+      - etapa
+      - rol
+      - depende
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: Hackatón
+    filters:
+      and:
+        - etapa == "Demo" || etapa == "Demo ampliada"
+    order:
+      - file.name
+      - estado
+      - etapa
+      - rol
+      - depende
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: Piloto
+    filters:
+      and:
+        - etapa == "Piloto"
+    order:
+      - file.name
+      - estado
+      - etapa
+      - rol
+      - depende
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: Pendientes
+    filters:
+      and:
+        - estado != "Hecha"
+    order:
+      - file.name
+      - estado
+      - etapa
+      - rol
+      - depende
+    sort:
+      - property: file.name
+        direction: ASC

@@ -1,0 +1,37 @@
+{
+	"nodes":[
+		{"id":"4813494d137e1631","type":"text","x":-250,"y":-270,"width":500,"height":150,"color":"6","text":"## 01  ·  [[00 - Programmable Budgets|Programmable Budgets]]\n\nDel presupuesto aprobado al gasto conciliado.\nAbrí una nota para explorar sus dependencias."},
+		{"id":"8ce86a6ae65d3692","type":"text","x":-640,"y":-40,"width":360,"height":100,"color":"2","text":"## 02  ·  [[N0 - La compañía|Compañía]]\n\nQué compra el cliente"},
+		{"id":"f42d38c6240e4bcc","type":"text","x":-640,"y":120,"width":360,"height":160,"color":"2","text":"### Venta\n\n- [[N1 - Pitch y demostración|Pitch y demostración]]\n- [[N2 - Cliente y proceso de venta|Cliente y proceso de venta]]"},
+		{"id":"b79f477f6d435116","type":"text","x":-640,"y":330,"width":360,"height":160,"color":"2","text":"### Negocio\n\n- [[N3 - Compañía y responsabilidades|Compañía y responsabilidades]]\n- [[N4 - Ingresos y economía por cliente|Ingresos y economía por cliente]]"},
+		{"id":"2a5f06422d35ac89","type":"text","x":-640,"y":540,"width":360,"height":160,"color":"2","text":"### Producto\n\n- [[N5 - Stack y arquitectura ejecutiva|Stack y arquitectura ejecutiva]]\n- [[N6 - Por qué Cardano|Por qué Cardano]]"},
+		{"id":"2da09e1fac71f125","type":"text","x":-640,"y":750,"width":360,"height":160,"color":"2","text":"### Alcance\n\n- [[N7 - Proveedor y condiciones de salida|Proveedor y condiciones de salida]]\n- [[N8 - Alcance y evolución del producto|Alcance y evolución del producto]]"},
+		{"id":"5c62e091b8c0565f","type":"text","x":-180,"y":-40,"width":360,"height":100,"color":"5","text":"## 03  ·  [[P0 - Plan de implementación|Implementación]]\n\nCómo se verifica"},
+		{"id":"2842de9d43a98b53","type":"text","x":-180,"y":120,"width":360,"height":160,"color":"5","text":"### Secuencia\n\n- [[P1 - Secuencia de implementación|Secuencia de implementación]]\n- [[P2 - Aplicación y contratos de datos|Aplicación y contratos de datos]]"},
+		{"id":"fbeae7c18667b698","type":"text","x":-180,"y":330,"width":360,"height":160,"color":"5","text":"### Reglas de Cardano\n\n- [[P3 - Validador de presupuestos en Aiken|Validador de presupuestos en Aiken]]\n- [[P4 - Tiempo, firmas y concurrencia|Tiempo, firmas y concurrencia]]"},
+		{"id":"acbbb742c7524cec","type":"text","x":-180,"y":540,"width":360,"height":160,"color":"5","text":"### Dinero y operación\n\n- [[P5 - Liquidación y tarjetas IziPay|Liquidación y tarjetas IziPay]]\n- [[P6 - Libro contable y conciliación|Libro contable y conciliación]]\n- [[P7 - Control de acceso y continuidad|Control de acceso y continuidad]]"},
+		{"id":"9f9853b3f1344419","type":"text","x":-180,"y":750,"width":360,"height":160,"color":"5","text":"### Pruebas y expansión\n\n- [[P8 - Ensayo del hackatón y piloto|Ensayo del hackatón y piloto]]\n- [[P9 - Extensiones por hitos y agentes|Extensiones por hitos y agentes]]"},
+		{"id":"f67ab10ad4e4c531","type":"text","x":280,"y":-40,"width":360,"height":100,"color":"4","text":"## 04  ·  [[T00 - Ruta de trabajo|Ejecución]]\n\nQué hay que hacer"},
+		{"id":"3fb8cc1315a76758","type":"text","x":280,"y":120,"width":360,"height":160,"color":"4","text":"### Validar\n\n- [[T01 - Validar el programa de IziPay|Validar el programa de IziPay]]\n- [[T02 - Entrevistar al comprador|Entrevistar al comprador]]\n- [[T03 - Calcular el margen real|Calcular el margen real]]"},
+		{"id":"deae2d4d75857c10","type":"text","x":280,"y":330,"width":360,"height":160,"color":"4","text":"### Construir\n\n- [[T06 - Distribuir la tesorería de prueba|Distribuir la tesorería de prueba]]\n- [[T07 - Liberar 300 y proteger el remanente|Liberar 300 y proteger el remanente]]\n- [[T08 - Aplicar el cupo semanal|Aplicar el cupo semanal]]"},
+		{"id":"8e2de3335023201f","type":"text","x":280,"y":540,"width":360,"height":160,"color":"4","text":"### Conciliar\n\n- [[T14 - Conectar la liberación con la recarga|Conectar la liberación con la recarga]]\n- [[T16 - Registrar compras y eventos|Registrar compras y eventos]]\n- [[T17 - Cerrar el libro de Marketing|Cerrar el libro de Marketing]]"},
+		{"id":"7c96eb02cc9750d6","type":"text","x":280,"y":750,"width":360,"height":160,"color":"4","text":"### Demostrar y decidir\n\n- [[T22 - Ensayar los tres minutos|Ensayar los tres minutos]]\n- [[T23 - Validar un cierre con el cliente|Validar un cierre con el cliente]]\n- [[T28 - Decidir si se opera con fondos|Decidir si se opera con fondos]]"}
+	],
+	"edges":[
+		{"id":"8573ac9aa680d0a2","fromNode":"4813494d137e1631","fromSide":"bottom","toNode":"8ce86a6ae65d3692","toSide":"top","toEnd":"arrow"},
+		{"id":"d6af5de27eb27199","fromNode":"8ce86a6ae65d3692","fromSide":"bottom","toNode":"f42d38c6240e4bcc","toSide":"top","toEnd":"arrow"},
+		{"id":"3e8bbb79dece004f","fromNode":"f42d38c6240e4bcc","fromSide":"bottom","toNode":"b79f477f6d435116","toSide":"top","toEnd":"arrow"},
+		{"id":"30e4e6a38f5df450","fromNode":"b79f477f6d435116","fromSide":"bottom","toNode":"2a5f06422d35ac89","toSide":"top","toEnd":"arrow"},
+		{"id":"3786f45ac775b9b3","fromNode":"2a5f06422d35ac89","fromSide":"bottom","toNode":"2da09e1fac71f125","toSide":"top","toEnd":"arrow"},
+		{"id":"7040ea95348a7407","fromNode":"4813494d137e1631","fromSide":"bottom","toNode":"5c62e091b8c0565f","toSide":"top","toEnd":"arrow"},
+		{"id":"aab6793d2a12ef3c","fromNode":"5c62e091b8c0565f","fromSide":"bottom","toNode":"2842de9d43a98b53","toSide":"top","toEnd":"arrow"},
+		{"id":"61e96467b6ebeac7","fromNode":"2842de9d43a98b53","fromSide":"bottom","toNode":"fbeae7c18667b698","toSide":"top","toEnd":"arrow"},
+		{"id":"d2a64625c652cfd2","fromNode":"fbeae7c18667b698","fromSide":"bottom","toNode":"acbbb742c7524cec","toSide":"top","toEnd":"arrow"},
+		{"id":"2bfa5fb29abfcd5b","fromNode":"acbbb742c7524cec","fromSide":"bottom","toNode":"9f9853b3f1344419","toSide":"top","toEnd":"arrow"},
+		{"id":"72b9c31d8b319a2d","fromNode":"4813494d137e1631","fromSide":"bottom","toNode":"f67ab10ad4e4c531","toSide":"top","toEnd":"arrow"},
+		{"id":"a14d1f6628b73e54","fromNode":"f67ab10ad4e4c531","fromSide":"bottom","toNode":"3fb8cc1315a76758","toSide":"top","toEnd":"arrow"},
+		{"id":"94e57780d8d27c91","fromNode":"3fb8cc1315a76758","fromSide":"bottom","toNode":"deae2d4d75857c10","toSide":"top","toEnd":"arrow"},
+		{"id":"395836be7d9170e5","fromNode":"deae2d4d75857c10","fromSide":"bottom","toNode":"8e2de3335023201f","toSide":"top","toEnd":"arrow"},
+		{"id":"7892fb4f0a0640b0","fromNode":"8e2de3335023201f","fromSide":"bottom","toNode":"7c96eb02cc9750d6","toSide":"top","toEnd":"arrow"}
+	]
+}

@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+.obsidian/
+.trash/
+.netlify/
+node_modules/
+dist/
+.check/
+.DS_Store
+Thumbs.db
