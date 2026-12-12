@@ -26,6 +26,7 @@ Después de la primera carga por espacio, invitar a elegir un importe con hasta 
 
 ## Objeciones
 
+- **¿Ya pasan el dinero de Cardano a la tarjeta?** Probamos [[H9 - Cotizaciones con Minswap y NEAR Intents|dos cotizaciones independientes]]. La conversión se simula. Falta verificar la entrega de USDT, la acreditación y la devolución si algo falla. El tiempo estimado de NEAR cubre solo su intercambio.
 - **¿Se puede pagar en un comercio real?** Demostramos actividad de prueba. La habilitación comercial sigue pendiente.
 - **¿Qué pasa si IziPay demora?** Consultamos el estado sin repetir órdenes. El simulador local sirve solo de respaldo. Por sí solo deja incumplida la meta de tarjeta funcional.
 

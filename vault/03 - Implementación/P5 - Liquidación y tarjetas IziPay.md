@@ -40,6 +40,8 @@ Repetir la evidencia de cada salida deja una orden por tarjeta y un movimiento p
 
 ## Antes del piloto
 
+Evaluar primero [[H9 - Cotizaciones con Minswap y NEAR Intents|USDCx → ADA en Minswap → USDT en Tron mediante NEAR Intents → IziPay]]. Se consultaron precios de los dos primeros tramos por separado. Confirmar si el emisor admite pagos de terceros y cómo devuelve fondos. Mantener la recarga de sandbox desde saldo ficticio y la prueba de precios como circuitos independientes.
+
 Cotizar con un tercero habilitado la liquidación financiada por el titular. Comparar una carga de 1.000 con dos de 500 al mismo neto y verificar la restitución. La API pública admite saldo del programa y USDT en redes específicas. La [conversión USDCx a USDC](https://usdcx.iog.io/docs/USDCx_portal_terms_of_use.pdf#page=1) requiere un tramo adicional para obtener el activo de recarga. No está probada una conexión directa con Cardano. Los tiempos, comisiones y confirmaciones se acuerdan por ruta.
 
 ## Fichas de ejecución

@@ -30,6 +30,10 @@ Según la [garantía de idempotencia de IziPay](https://izipay.me/api-docs/), la
 
 El servidor evalúa importes libres. A ejecuta por separado `aiken check` sobre [[P3 - Validador de presupuestos en Aiken|el validador]] con transacciones completas. Desde la misma sucesora de 4.700, ajustá pago, remanente y acumulado. Debe pasar 700 y fallar 701 y 900. Cambiá solo el máximo a 1.200 en entrada y sucesora. Ahora 900 debe pasar. Guardá casos, versión y salida. Ningún control envía fondos. Sin evidencia reproducible queda pendiente la [[Acta fundacional de Cardo v1.0#Hackatón, MVP y futuro de la compañía|prueba de Aiken]].
 
+## Cotizaciones opcionales
+
+Si se activa [[H7 - Plan de acción del MVP#TECH05 · Cotizar la ruta de Cardano a IziPay|TECH05]], separar las dos consultas de [[H9 - Cotizaciones con Minswap y NEAR Intents|Minswap y NEAR Intents]] del envío de US05. La vista puede mostrar precios sin generar una orden. Si se bloquea el cupo, no llamar a los cotizadores. Si falla un precio, mantener disponible el recorrido de sandbox.
+
 ## Ocho horas por ingeniero desde H1
 
 | Tramo | Ingeniería A | Ingeniería B |

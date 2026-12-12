@@ -12,6 +12,8 @@ estado: Inicio
 > [!abstract] Vos decidís cuánto llega a tu tarjeta o a la de tu equipo.
 > **Cardo Personal** separa el presupuesto mensual de tus suscripciones. **Cardo Empresas** permite delegar una campaña con un cupo semanal. El cactus identifica a Cardo. Elegimos Cardano para verificar cuánto puede salir de cada presupuesto.
 
+**[[H8 - Trabajo en paralelo|Repartir el trabajo]]** · [[H7 - Plan de acción del MVP|Plan base · 8 historias y 4 tareas]] · [[H9 - Cotizaciones con Minswap y NEAR Intents|Cotizaciones con NEAR Intents · opcional]]
+
 **[[H0 - Hackatón Cardo|Hackatón · El MVP de 12 horas]]** · [[H6 - Revisión entre socios|Revisar entre los tres]] · [[H1 - Decisiones del CEO|Decisiones del CEO]]
 
 [[Cardo - Guía de ejecución|Preparar al escuadrón de desarrollo]] · [[P1 - Secuencia de implementación|Las 12 horas]] · [[T00 - Ruta de trabajo|Las 29 tareas]] · [[Tablero de tareas.base|Tablero]]

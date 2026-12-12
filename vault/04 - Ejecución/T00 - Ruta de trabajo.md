@@ -11,6 +11,8 @@ estado: Índice
 
 Para lanzar el equipo, abrí la [[Cardo - Guía de ejecución|guía de ejecución]]. El [[Cardo - Plan técnico|plan técnico]] fija la meta y [[P1 - Secuencia de implementación|P1]] marca el reloj. Hay **12 tareas de demo, 3 ampliaciones, 12 de piloto y 2 de expansión**. Los números identifican fichas y las dependencias indican el orden de integración.
 
+Para el hackatón, [[H7 - Plan de acción del MVP|H7]] agrupa las pruebas de estas fichas en historias de usuario. [[H8 - Trabajo en paralelo|H8]] muestra quién necesita cada resultado y cuándo coordinar la entrega.
+
 ## Qué puede arrancar en paralelo
 
 | Recorrido | Trabajo | Cuándo se acepta |

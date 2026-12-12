@@ -42,7 +42,11 @@ Cardo calcula el cupo en el servidor. En paralelo, el ingeniero A prueba el vali
 
 Una entrada libre de la pantalla usa reglas del servidor. Solo atribuir al validador los casos que se ejecutaron. Preprod requiere su propio comprobante. La tarjeta y la conversión se identifican por separado. **Cero fondos reales y conversión siempre simulada.**
 
+**Ampliación opcional de dos horas de esfuerzo.** [[H9 - Cotizaciones con Minswap y NEAR Intents|Cotizar USDCx → ADA → USDT en Tron]] permite mostrar si el presupuesto alcanza. La consulta de precios queda separada de las órdenes del sandbox. Si se atrasa la emisión, recortá primero el cotizador.
+
 ## Cómo nos repartimos las 12 horas
+
+Usá [[H8 - Trabajo en paralelo|H8 para distribuir el trabajo]] y [[H7 - Plan de acción del MVP|H7 para ver las historias y marcar subtareas]]. Este reparto es una propuesta. La coordinación define quién asume cada bloque.
 
 | Hora | Fundador de Negocios Digitales | Ingeniero A · Cardano | Ingeniero B · Aplicación |
 |---|---|---|---|

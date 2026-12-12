@@ -16,6 +16,8 @@ tags:
 
 **Antes de repartir el MVP**, leer [[H0 - Hackatón Cardo|la propuesta de hackatón]] y el resultado de [[H6 - Revisión entre socios|la revisión de los tres socios]]. Distinguir el alcance que acordaron de las alternativas en discusión.
 
+La coordinación asigna los bloques de [[H7 - Plan de acción del MVP|H7]] usando [[H8 - Trabajo en paralelo|H8]]. Los responsables de las tablas son sugerencias. Prevalece el reparto que defina el equipo.
+
 ## Encargo para copiar al abrir la sesión
 
 ```text
@@ -26,7 +28,8 @@ Usá H0 y la última revisión de H6 para distinguir el alcance acordado de las 
 Comprobá el entorno, las bases y el tiempo efectivo antes de repartir trabajo.
 Seguí P1 para los cortes y P2 como contrato único de datos.
 Lanzá un escuadrón de agentes en paralelo según las bases y el reparto de la guía.
-Empezá por T04 y T05. Usá los ejemplos de P2 hasta integrar cada dependencia.
+Respetá el reparto de la coordinación. Usá H7 y H8 para priorizar los bloques.
+Empezá T04 y T05 en paralelo. Adelantá el panel y las pruebas con los ejemplos de P2.
 Implementá Crear tarjeta desde Cardo en IziPay Sandbox autorizado. Empezá por Empresas.
 Comprobá emisión, carga, compra de prueba, historial y saldo al reabrir.
 Repetí emisión y carga en Personal. Un simulador deja la meta de emisión pendiente.

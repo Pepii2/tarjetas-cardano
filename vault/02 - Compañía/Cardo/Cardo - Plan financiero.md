@@ -39,6 +39,12 @@ Si el jurado pregunta cuánto recibe Sofía, **20 es la salida bruta de Personal
 
 El costo incluye atención directa e infraestructura atribuible, todavía sin mediciones. La contribución no descuenta equipo permanente, impuestos, auditoría, asesoría, inversión comercial ni costos extraordinarios. La emisión física queda fuera. El ingreso propio sobre volumen se fija en 0 % para esta prueba.
 
+### Hipótesis posteriores al hackatón
+
+Para [[H9 - Cotizaciones con Minswap y NEAR Intents|la ruta de Minswap y NEAR Intents]], evaluar por separado USD 2 por tarjeta activa adicional, USD 29 por automatizaciones avanzadas y una comisión de conversión del 0,30 %. No sumar estos importes al escenario base ni cobrar en la demo. Comparar con el abono de USD 99 y sus cinco tarjetas incluidas antes de cambiar el modelo.
+
+Según la [configuración de comisiones de 1Click](https://docs.near-intents.org/integration/distribution-channels/1click-api/fee-config), `appFees` se calcula sobre el activo de entrada. En el esquema estándar con clave para ADA → USDT, configurar 30 puntos básicos dejaría 15 para Cardo y 20 para 1Click por su mínimo. La suma sería 35 puntos básicos sobre la entrada de ese tramo. Con `EXACT_OUTPUT` aumenta el depósito necesario. Verificar condiciones vigentes y cotización completa en [[T21 - Comparar rutas de conversión|T21]] antes de estimar el margen. Omitir `appFees` en TECH05. Un 0 % propio puede coexistir con costos de terceros.
+
 ## Criterios para decidir por línea
 
 - **Validar precio.** Personal necesita cinco personas que repitan en semanas distintas y una oferta aceptada. Empresas necesita dos agencias dispuestas a pagar y un cierre más rápido. Registrar el costo total aceptado y distinguir interés de pago efectivo.

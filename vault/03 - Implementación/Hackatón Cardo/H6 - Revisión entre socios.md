@@ -26,6 +26,7 @@ La pueden hacer antes de empezar o dentro de la primera hora, respetando las bas
 |---|---|---|
 | Tarjetas y Aiken local · recomendada | Dos emisiones y dos recargas desde Cardo. Compra empresarial comprobada y prueba de cupo independiente | H1–9 incluye 5 h de construcción, 2 h de prueba cruzada y 1 h de margen por ingeniero. Requiere API de prueba disponible |
 | Sumar Preprod | Además de las tarjetas, referencia verificable de la liberación de 300 | A necesita wallet, tADA, activo, acceso y 60 min liberados antes de H7. Descartar si no hay referencia en H7 |
+| Sumar [[H9 - Cotizaciones con Minswap y NEAR Intents\|TECH05]] | Mostrar si USDCx alcanza para la entrega en USDT | Solo si hay 120 min de capacidad libre antes de H8 y avanzan tarjetas y prueba de Cardano. Suprimir primero si amenaza el recorrido, las pruebas o el margen |
 | Dos ingenieros sobre tarjetas | Destrabar emisión, recarga o saldo si en H4 aún falla el recorrido de Empresas | A pasa a diagnóstico con B al cerrar los casos mínimos del validador. Se quitan Preprod opcional, historial expandido y personalización |
 | Contingencia de 6 horas | Conservar emisión, compra, regla y dos perfiles | Usar [[P1 - Secuencia de implementación#Si quedan solo seis horas\|el reparto de seis horas]]. Una sola emisión deja el objetivo parcial |
 
@@ -56,6 +57,8 @@ Esta vía lleva su propio plazo. Si el comercio tarda en liquidar, presentar sol
 - **«¿Por qué limitar a una sola carga?»** La alternativa es permitir varias en un escenario distinto. Antes de H4, B debe diferenciar un nuevo pedido del reenvío del anterior, repetir la compra sin duplicados y reconstruir los cierres. Si entra, retirar Preprod opcional y volver a correr T29 desde cero.
 - **«¿Y si usamos un solo perfil?»** El acta pide dos titulares. Ahorrar tiempo compartiendo formulario y vista, con datos independientes. Para eliminar una línea habría que proponer una enmienda. Si hay poco tiempo para contar la historia, abrir con la campaña y enseñar el espacio personal en la segunda parte.
 - **«¿Y si Aiken y el servidor discrepan?»** Conservar la entrada y las dos salidas. Comparar enteros, ventana, máximo y acumulado. Corregir y repetir. Hasta entonces, explicar la divergencia y retirar la afirmación de equivalencia.
+
+Terminada la revisión, la persona que lidera reparte [[H7 - Plan de acción del MVP|las historias y tareas]] con [[H8 - Trabajo en paralelo|las dependencias y puntos de encuentro]].
 
 ## Acuerdo para completar
 

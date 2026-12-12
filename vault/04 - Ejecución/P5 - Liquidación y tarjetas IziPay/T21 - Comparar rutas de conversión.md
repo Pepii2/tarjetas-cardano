@@ -22,6 +22,8 @@ Elegir una ruta sostenible para acreditar el mismo neto en dos escenarios.
 
 ## Procedimiento
 
+Incluir [[H9 - Cotizaciones con Minswap y NEAR Intents|Minswap y NEAR Intents]] como primera candidata junto a xReserve más conversión y la oferta directa. Revalidar catálogo de activos, aceptación de pagos de terceros, precio ejecutable de ambos tramos y recuperación si ya se convirtió a ADA. Las consultas históricas de 300 y 20 son controles previos. Esta tarea sigue pendiente hasta documentar el recorrido al mismo neto.
+
 1. Usar costos y límites de T01 y T03. Comparar la vía habitual del cliente con una vía desde USDCx a través de un tercero habilitado que entregue un activo aceptado por el programa. Toda ruta debe financiarla su titular. Presuponer USD 0 de anticipos de Cardo.
 2. Para Empresas comparar una recarga de 1.000 netos con dos de 500 netos. En Personal calcular el neto alcanzable con 20 brutos y el costo total para cubrir la renovación. Distinguir emisión, conversión, red, carga, cargos por compra, impuestos y deudas anteriores cuando correspondan.
 3. Identificar por tramo contraparte, activo, red, demora, redondeo, vigencia, cobertura de desvíos y devolución. Tomar el vencimiento más temprano de la cotización y la autorización. Un lote exige atribución por titular, desglose de costos y demora máxima.

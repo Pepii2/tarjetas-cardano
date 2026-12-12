@@ -57,6 +57,8 @@ Una vista web en TypeScript con selector Personal y Empresas. Un servicio de neg
 5. Marcar **conversión simulada** y usar saldo ficticio autorizado. Verificar el neto mediante el resultado y el historial. Sin HTTPS, consultar el historial en lugar de incorporar webhooks en vivo.
 6. Registrar la compra final una sola vez. Cerrar por separado cada titular. El identificador público de Cardano certifica la salida. La evidencia de la tarjeta proviene del procesador.
 
+**Prueba de precios opcional.** [[H9 - Cotizaciones con Minswap y NEAR Intents|TECH05]] compara ADA disponibles con los que pide 1Click para entregar USDT en Tron. Reservar dos horas de esfuerzo adicional si hay capacidad. Los cálculos quedan fuera del flujo de acreditación y del libro.
+
 ## Pruebas que deciden si la demo está lista
 
 - [ ] **Mismo estado, una variable.** Desde 4.700 y acumulado 300, evaluar 700 y 900 sin consumir dos veces la entrada. La primera variante pasa y la segunda falla solo por superar 1.000. Probar también 701. Los controles jamás se envían. En Empresas solo se intenta confirmar la liberación inicial de 300.

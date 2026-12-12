@@ -30,6 +30,10 @@ Conservar hora, referencias opacas, comprobantes depurados e historial de ambas 
 
 Cualquier pendiente, evidencia faltante, cruce o diferencia impide declarar éxito.
 
+## Si se presenta la cotización
+
+En [[H9 - Cotizaciones con Minswap y NEAR Intents|H9]], distinguir el presupuesto en USDCx, el depósito objetivo de USDT y el saldo neto de la tarjeta. Mostrar la fecha de la consulta y cualquier faltante. La diferencia en ADA incluye el margen de la cotización. No contabilizarla como gasto, ingreso o deuda. El cierre de arriba usa solo los movimientos de sandbox.
+
 ## Respaldo local · integración pendiente
 
 Solo aquí fijamos cargos ficticios. Personal libera 20, paga 1, recibe 19 y falta 1. Empresas libera 300, paga 6, recibe 294 y quedan 264 tras comprar. Si aparecen 263, investigar 100 centésimos. Del cupo semanal de 1.000 quedan 700. Evaluar 700, 701 y 900 sin mover fondos. Solo pasa 700.
