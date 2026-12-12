@@ -9,27 +9,40 @@ estado: Propuesta
 
 [[00 - Programmable Budgets|Inicio]] / [[P0 - Plan de implementación|Implementación]] / **P3**
 
-**Invariante del MVP.** Una liberación consume exactamente una partida auténtica. Envía el monto permitido al destino aprobado y deja el resto bajo la misma regla. Para el primer corte, prohibir agrupar dos partidas del mismo validador en una liberación. Así una sola salida de pago no puede satisfacer dos solicitudes.
+**Objetivo de Ingeniería A.** Un validador compartido y una salida independiente por titular. Ambas partidas aceptan una liberación parcial. Un segundo retiro de 900 en Empresas debe fallar únicamente por el cupo. Usá los importes en centésimos y los nombres de [[P2 - Aplicación y contratos de datos|P2]].
 
-## Estado de la partida
-- Identificar el activo por policy ID y nombre. El valor en la salida es la fuente del saldo. Las comisiones de red se cubren en ADA desde una entrada separada.
-- Autenticar la partida mediante una referencia inicial verificada y su cadena de sucesoras. Si se usa un identificador único en cadena, controlar emisión, conservación y quema.
-- Guardar en el datum identificador opaco, versión, destino permitido, dirección de rescate, firmantes, umbral, ventana, máximo, acumulado y vencimiento.
-- Conservar fuera de cadena el nombre del cliente, documentos y la relación entre tarjeta y empleado. El destino on-chain identifica la liquidación. La selección de tarjeta sigue siendo responsabilidad del servicio.
+## Preparar las salidas
 
-## Transición Release
-Para una entrada de 5.000, una liberación bruta de 300 y un contador inicial en cero, exigir pago de 300 y una sola sucesora de 4.700 con contador 300. Rechazar monto nulo, activo distinto, salida adicional que desvíe fondos, destino cambiado o regla debilitada. El cliente debe ver el neto de tarjeta aparte.
+1. Tomá la ventana vigente de [[P4 - Tiempo, firmas y concurrencia|P4]]. Separá las asignaciones de Sofía y de la agencia. Registrá la red, el activo de prueba y la referencia inicial de cada asignación autorizada.
+2. Usá como saldo el valor del activo en la salida. Identificá el token por política y nombre. Guardá en el datum referencia opaca de partida, firmante, destino autorizado de liquidación, versión de política, ventana, máximo y acumulado. Mantené nombres, empresa y datos de tarjetas fuera de cadena.
+3. El servidor sigue el origen registrado y la única sucesora válida. Copiar un datum a otra salida no permite darla de alta como partida. Para Preprod prepará tADA de prueba para mínimos, comisiones y colateral. Documentá la escala del activo antes de enviar.
 
-Si el saldo llega a cero, definir una transición de cierre explícita que retorne el ADA reservado a la tesorería y cierre la identidad de la partida. Hasta implementarla, restringir el MVP a retiradas parciales y rescate final.
+## Qué debe validar una liberación
 
-## Transición Reclaim
-Después del vencimiento, permitir que la empresa recupere el remanente únicamente en la dirección prevista y con las firmas de rescate. No depender del servidor del proveedor. Entregar la información necesaria para construir la transacción fuera del producto.
+- Se consume una única partida de este validador. La firma coincide con el firmante autorizado y el intervalo completo cabe en la ventana.
+- El importe es positivo e inferior al saldo. El acumulado previo más el bruto no supera el máximo. Un gasto total exige una transición de cierre que queda fuera del ensayo.
+- El destinatario recibe exactamente el bruto en el activo permitido. Solo queda una salida sucesora en el validador con saldo anterior menos bruto. Se conservan partida, firmante, destino, activo, política y ventana. Solo cambia el acumulado por el valor liberado.
+- El servidor identifica la salida de pago y la de remanente por sus condiciones efectivas. La posición de una salida en la transacción puede variar.
 
-## Evaluación
-Tomar la misma entrada de prueba y variar un solo elemento por caso. Guardar el resultado del evaluador local y el identificador público de la operación válida en Preprod. Una simulación rechazada no tiene por qué producir un hash confirmado.
+## Prueba fuera del panel
 
-Fuentes técnicas de [estado y contexto](https://developers.cardano.org/docs/developers/curriculum/smart-contracts/datum-redeemer-context/) y [vesting en Aiken](https://aiken-lang.org/example--vesting/mesh). Ver [[P4 - Tiempo, firmas y concurrencia|Tiempo, firmas y concurrencia]] para reglas temporales.
+| Caso | Entrada y acumulado | Bruto | Resultado esperado |
+|---|---|---:|---|
+| Personal | 60 y 0 | 20 | Remanente 40, acumulado 20, cupo 40 |
+| Empresas | 5.000 y 0 | 300 | Remanente 4.700, acumulado 300, cupo 700 |
+| Control positivo | 4.700 y 300 | 700 | Pasa con remanente hipotético 4.000 y acumulado 1.000 |
+| Borde inválido | 4.700 y 300 | 701 | Supera el máximo por 1 |
+| Rechazo principal | 4.700 y 300 | 900 | Supera el máximo por 200 |
 
+Construí los tres controles con la misma entrada empresarial, firma autorizada, ventana válida y destino permitido. Ajustá en cada variante el pago, el remanente y el acumulado para que la única regla incumplida sea el cupo. **No enviar los controles ni registrar sus salidas.**
+
+Ejecutá `aiken check` en el proyecto del validador cuando exista. Los casos negativos deben comprobar el rechazo esperado, no un error accidental. Incluí una prueba por alteración de destino y otra de conservación del saldo. Pasá al integrador versión del validador, contexto reproducible, valores y resultado. Cuando haya inclusión en Preprod, añadí referencias comprobables. Una prueba local no genera una transacción confirmada.
+
+## Después de las 12 horas
+
+Antes de usar fondos, incluir en la intención firmada un compromiso de espacio, partida, tarjeta opaca, importe, vencimiento y referencia aleatoria. Un control independiente debe contrastar la intención con el destino y el recibo. Ensayar también cierre total, recuperación al vencimiento y conservación del ADA reservado en [[T10 - Recuperar fondos al vencer|T10]]. Durante la demo, el servidor verifica la asociación. El validador por sí solo no puede certificar qué tarjeta recibe saldo.
+
+Fuentes técnicas de [estado y contexto de Cardano](https://developers.cardano.org/docs/developers/curriculum/smart-contracts/datum-redeemer-context/) y [pruebas en Aiken](https://aiken-lang.org/language-tour/tests).
 
 ## Fichas de ejecución
 

@@ -13,7 +13,7 @@ depende:
 
 [[T00 - Ruta de trabajo|Ejecución]] / [[P5 - Liquidación y tarjetas IziPay|Liquidación y tarjetas IziPay]] / **T15** · Demo ampliada
 
-Resolver un timeout sin cobrar dos veces.
+Ampliación posterior a las 12 horas. Recuperar el resultado de una orden incierta sin duplicar la recarga.
 
 **Responsable sugerido** · Integración
 
@@ -21,20 +21,22 @@ Resolver un timeout sin cobrar dos veces.
 
 ## Procedimiento
 
-Simular pérdida de la respuesta después del envío. Mantener el identificador de negocio. Consultar el estado disponible y contrastar historial. Si no hay evidencia suficiente, escalar a revisión sin reenviar.
+Simular pérdida de la respuesta del emisor justo después de enviar la recarga de Empresas. Conservar la clave de negocio y marcar `REVIEW`. Consultar por `topupId` si existe, contrastar con el historial y derivar a Operaciones si no alcanza. Separar ese importe del saldo acreditado.
 
 ## Criterios de aceptación
 
-- [ ] Una orden incierta no vuelve automáticamente a lista para ejecutar.
-- [ ] Superar la ventana de diez minutos no habilita otra recarga.
+- [ ] La orden incierta conserva referencia, monto y tarjeta. No se crea otra aunque venza la ventana de idempotencia del proveedor.
+- [ ] Si llega una acreditación tardía, se registra una sola vez. Personal conserva su estado anterior.
 
 ## Prueba de aceptación
 
-Con un reloj de prueba, avanzar once minutos tras la pérdida de respuesta. Reanudar el proceso y observar cero envíos adicionales. Reconciliar una única acreditación tardía.
+Con un reloj de prueba, avanzar once minutos y reiniciar el proceso. Esperar cero reenvíos. Inyectar dos veces el mismo resultado tardío y verificar una única acreditación. Repetir sin identificador y sin evidencia suficiente, dejando la orden en revisión.
+
+**Variante Personal para T20.** Simular el mismo corte tras liberar 20. Mostrar 40 de remanente, 40 de cupo y 20 en tránsito. Mantener el neto sin confirmar hasta que llegue el comprobante. Al recibirlo dos veces quedan 19 acreditados y 1 de cargo en el ejemplo local. Empresas conserva su posición.
 
 ## Evidencia a guardar
 
-Historial de estados con hora, evidencia y decisión.
+Historial de estados con hora, conteo de envíos, comprobantes y responsable de la resolución.
 
 > [!todo]- Registro de ejecución
 > - Fecha y responsable

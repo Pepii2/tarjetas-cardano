@@ -9,26 +9,30 @@ estado: Propuesta
 
 [[00 - Programmable Budgets|Inicio]] / [[P0 - Plan de implementación|Implementación]] / **P4**
 
-**Convención del piloto.** Usar semanas desde el lunes a las 00:00 UTC hasta el lunes siguiente, con fin excluido. Mostrar además la hora local. El servicio construye una transacción con un intervalo completamente contenido en una semana válida. Los validadores de Cardano [evalúan intervalos](https://docs.cardano.org/explore-cardano/time/).
+**Para la demo, una ventana fija vigente por titular y una firma autorizada por operación.** El servidor calcula las fechas del ensayo al preparar los datos. El validador comprueba que el intervalo propuesto cae completamente dentro de la ventana de la partida.
 
-## Límite acumulado
-Derivar la semana de la ventana de validez. Si es la actual, sumar lo ya liberado. Si es posterior, iniciar el acumulado en cero una única vez. Rechazar retrocesos, saltos incompatibles con la ventana o intervalos que crucen un límite. Un proceso programado envía la operación cuando corresponde.
+## Ventanas y cupos
 
-| Ya liberado | Nueva solicitud | Resultado para tope 1.000 |
-|---:|---:|---|
-| 300 | 700 | Aceptar y dejar 0 disponibles esta semana |
-| 300 | 701 | Rechazar y conservar 700 disponibles |
-| 300 | 900 | Rechazar y conservar la salida de 4.700 |
-| 300 de la semana anterior | 900 | Aceptar en la nueva semana si hay saldo |
+| Perfil | Inicio UTC incluido | Fin UTC excluido | Tope bruto |
+|---|---|---|---:|
+| Personal | Primer día del mes a las 00:00 | Primer día del mes siguiente a las 00:00 | 60 |
+| Empresas | Lunes a las 00:00 | Lunes siguiente a las 00:00 | 1.000 |
 
-## Firmas y fraccionamiento
-Para el ejemplo de Desarrollo, exigir dos claves distintas por encima de 500. Exactamente 500 requiere una. Dos solicitudes de 400 pasarían un umbral por operación. Si Finanzas quiere impedir ese comportamiento, debe aprobar una regla acumulativa independiente. Registrar expresamente cuál acepta.
+Mostrar también la hora local. Registrar instante de referencia, inicio y fin para que el equipo pueda reproducir el caso. Un intervalo vacío, sin límites o que cruza el cierre se rechaza. Si cambia la semana durante el ensayo, preparar otro juego de datos de prueba válido, conservando las evidencias anteriores.
 
-## Dos pedidos a la vez
-Dos retiros de 600 contra una partida con máximo 1.000 referencian la misma salida inicial. Al confirmarse uno, el otro requiere releer el saldo. El segundo intento supera el tope y debe rechazarse. Nunca iniciar la recarga antes de resolver la confirmación.
+El cupo restante es el máximo menos el acumulado bruto confirmado. El capital sigue su propia cuenta. Tras liberar 300 de 5.000, una agencia conserva 4.700 en la partida y puede liberar hasta 700 en esa ventana. La tarifa de recarga no cambia el acumulado. La terna 700, 701 y 900 se prueba en [[P3 - Validador de presupuestos en Aiken|P3]] sin enviar retiros.
 
-Para políticas compartidas, identificar la configuración con una referencia auténtica y proteger los cambios por multifirma. Una pausa de liberaciones debe preservar el rescate acordado. Revisar [[P7 - Control de acceso y continuidad|Control de acceso y continuidad]].
+## Reglas posteriores a la demo
 
+**Renovación.** El primer movimiento de una ventana posterior inicia el acumulado de ese período una sola vez. Validar la transición temporal en cadena y rechazar retrocesos. El cupo vencido no se acumula. La tarjeta conserva su saldo. El vencimiento de la partida y el cambio de ventana son eventos distintos.
+
+**Doble firma acumulada.** Primero se evalúa el tope absoluto. Luego se exige una segunda firma distinta si el acumulado resultante supera el umbral reforzado. Para probarlo fuera de la demo, usá tope de 2.000 y umbral de 1.000. Dos retiros de 600 llevan el acumulado a 1.200. El segundo exige dos firmas. Con el tope habitual de 1.000 se rechaza incluso con ambas firmas. Ver [[T09 - Solicitar dos firmas|T09]].
+
+**Concurrencia.** Dos retiros de 600 contra la misma salida de prueba con acumulado cero no pueden ocupar el mismo cupo de 1.000. Al confirmarse uno, releer la salida vigente. El segundo excede los 400 restantes. Si otro pedido todavía cabe, reconstruir el cuerpo y obtener nuevas firmas. Ver [[T11 - Resolver pedidos simultáneos|T11]].
+
+**Cambio de política.** Invalidar solicitudes sin ejecutar que usen reglas sustituidas. Las ya confirmadas conservan su versión para conciliar. Una pausa debe preservar la vía de rescate prevista en [[P7 - Control de acceso y continuidad|P7]].
+
+Referencia sobre [intervalos de validez en Cardano](https://docs.cardano.org/explore-cardano/time/).
 
 ## Fichas de ejecución
 

@@ -9,28 +9,54 @@ estado: Propuesta
 
 [[00 - Programmable Budgets|Inicio]] / [[P0 - Plan de implementación|Implementación]] / **P6**
 
-**Pregunta de cierre.** ¿Dónde está cada unidad de los 5.000 asignados a Marketing? Separar fondos protegidos, en tránsito, acreditados, consumidos y comisiones. El ejemplo usa equivalencia ficticia de 1 a 1 y una comisión ilustrativa de 6. Registrar el ADA por separado.
+**Cerrar por titular, activo y hora de corte.** Sofía usa una tarjeta personal y aprueba una campaña de la agencia. El dinero de la agencia pertenece a la organización aunque Sofía opere ambos espacios. Nunca compensar una diferencia personal con saldo de la campaña.
 
-## Libro operativo de demostración
-| Hecho | Debe | Haber | Importe de prueba |
-|---|---|---|---:|
-| Asignación | Presupuesto Marketing | Tesorería libre | 5.000 |
-| Liberación | Tránsito | Presupuesto Marketing | 300 |
-| Recarga neta | Tarjeta | Tránsito | 294 |
-| Cargo de recarga | Comisiones | Tránsito | 6 |
-| Compra liquidada | Gasto de campaña | Tarjeta | 30 |
-| Reintegro parcial | Tarjeta | Gasto de campaña | 10 |
+## Demo de 12 horas
 
-Antes del reintegro, 4.700 + 264 + 30 + 6 = 5.000. Después, 4.700 + 274 + 20 + 6 = 5.000. Este subregistro sirve para explicar la asignación al cliente. No implica reconocer los fondos del cliente como activos propios de la compañía.
+Usar las referencias y los campos de [[P2 - Aplicación y contratos de datos|P2]] en centésimos enteros. La tabla expresa unidades ficticias para lectura humana. Partir de tarjetas sin saldo inicial y sin órdenes pendientes. Mantener separados el modo de prueba del validador y el modo tarjeta. En ambos perfiles marcar «Conversión simulada».
 
-## Cuando cambian las monedas
-Balancear por activo y moneda con cuentas de conversión, una cotización fechada y referencias para ambos lados. No sumar ADA, USDCx y USD directamente. Separar ingreso propio del importe del cliente y conciliar la reserva del programa en su propio libro.
+| Caso local | Personal · mes | Empresas · semana |
+|---|---:|---:|
+| Partida inicial | 60 | 5.000 |
+| Límite de liberación | 60 | 1.000 |
+| Liberación bruta | 20 | 300 |
+| Remanente de la partida | 40 | 4.700 |
+| Cupo restante del período | 40 | 700 |
+| Costo ilustrativo de recarga | 1 | 6 |
+| Acreditación neta | 19 | 294 |
+| Compra final | 0 | 30 |
+| Saldo de tarjeta al corte | 19 | 264 |
+| Diferencia | 0 | 0 |
 
-## Procesamiento de eventos
-El evento de compra pendiente actualiza reservas. Solo el estado final exitoso genera el gasto definitivo. Una reversión libera la reserva. Una devolución posterior crea un movimiento compensatorio identificable. Deduplicar entregas por evento y asientos por hecho económico. Si llega un pendiente después del final, conservar el final y registrar el conflicto.
+**Personal.** Mostrar una renovación prevista de 20, con 19 en tarjeta y faltante de 1 antes de eventuales cargos de compra. La renovación prevista aún no genera gasto ni reserva. **Empresas.** Evaluar 700, 701 y 900 sobre el estado posterior a liberar 300. Las tres comparaciones dejan intactos los asientos.
 
-Comparar cada día historial del emisor, saldo observado y libro. La [API del proveedor](https://izipay.me/api-docs/) advierte que algunos cargos bancarios afectan el saldo sin una línea independiente. Registrar la diferencia en revisión y exigir evidencia antes de clasificarla.
+En sandbox autorizado, usar costos, netos y saldos observados. Si falta evidencia, mostrar qué queda pendiente. En modo local, usar los ejemplos de la tabla. Los cargos de 1 y 6 son ficticios. La equivalencia de prueba 1 a 1 no prueba una conversión real.
 
+## Asientos y controles
+
+| Hecho | Debe | Haber | Qué lo autoriza |
+|---|---|---|---|
+| Asignación | Presupuesto | Tesorería libre | Partida inicial reconocida |
+| Liberación | Tránsito | Presupuesto | Salida de pago identificada |
+| Acreditación | Tarjeta disponible | Tránsito | Neto observado para la tarjeta autorizada |
+| Costo de recarga | Cargos | Tránsito | Desglose comprobable |
+| Compra pendiente | Reserva | Tarjeta disponible | Autorización por el importe reservado |
+| Compra final | Gasto | Reserva o tarjeta disponible | Liquidación, descontada una sola vez |
+| Reversión de pendiente | Tarjeta disponible | Reserva | Liberación de la reserva |
+| Reintegro posterior | Tarjeta disponible | Gasto | Devolución vinculada al consumo |
+| Retorno al programa | Saldo del programa | Tarjeta disponible | Comprobante de retorno del titular |
+
+El caso mínimo registra asignación, liberación, neto, cargo y compra final de Empresas. Para una compra sin reserva previa, descontar de disponible. Si ya existe reserva, consumirla y resolver cualquier diferencia respaldada. Cada asiento debe balancear en la misma moneda. En un piloto con distintos activos, usar cuentas de conversión y referencias por tramo. Separar tADA o ADA consumido del reservado.
+
+## Control de corte y evidencia
+
+Calcular `differenceMinor` como partida inicial menos la suma de remanente, tránsito, saldo del programa atribuible, tarjeta disponible, reservas, gasto neto y cargos. Aplicar a los casos sin otras entradas o retiros. Si el disponible ya descuenta reservas, contar las reservas una sola vez. El cupo no es dinero adicional. La exposición fuera del contrato comprende los importes aún no consumidos en tránsito, programa, tarjeta y reservas.
+
+Con importes del ejemplo, Personal cierra en 40 + 19 + 1 = 60 y Empresas en 4.700 + 264 + 30 + 6 = 5.000. Exigir diferencia cero **y** comprobantes completos para declarar un cierre conciliado. Una orden sin respuesta puede cuadrar en tránsito y seguir pendiente.
+
+Si se esperaba un saldo de tarjeta de 264 y el historial solo respalda 263, quedan +100 centésimos en revisión. Conservar el último asiento demostrado. La [API del proveedor](https://izipay.me/api-docs/) describe cargos bancarios que pueden afectar el saldo sin una línea separada. Abrir investigación antes de clasificar un faltante. Una discrepancia de titular o destino detiene nuevas cargas afectadas.
+
+En piloto, registrar por día hora UTC, entorno, activo, espacio, partida, tarjeta opaca, liberación, recarga, movimiento y comprobantes depurados. Operaciones investiga diferencias y Finanzas revisa cualquier ajuste. Los abonos de Cardo se llevan aparte, según [[Cardo - Plan financiero|el plan financiero]].
 
 ## Fichas de ejecución
 

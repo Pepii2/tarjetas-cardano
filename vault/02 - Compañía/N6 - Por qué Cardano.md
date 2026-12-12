@@ -9,25 +9,25 @@ estado: Propuesta
 
 [[00 - Programmable Budgets|Inicio]] / [[N0 - La compañía|Compañía]] / **N6**
 
-**Argumento técnico.** El presupuesto puede representarse como una salida concreta con valor y reglas. Quien lo aprueba puede inspeccionar cuánto se consume, cuánto se dirige al destino permitido y cuánto queda bajo el mismo validador.
+**La prueba central.** Sofía puede ver 4.700 en el presupuesto de la agencia y aun así no poder liberar 900. Con 300 ya liberados, quedan 700 del tope semanal. Si la misma entrada acepta 700 y rechaza 900 en el validador, el jurado puede comprobar la regla sin depender del panel.
 
-## Qué permite demostrar
-1. Con una asignación inicial se crean varias salidas. Dos departamentos con entradas distintas pueden moverse de manera independiente.
-2. El validador examina las entradas, las salidas, el intervalo de validez y los firmantes. Exige que el saldo restante conserve las restricciones.
-3. Una política compartida puede consultarse como entrada de referencia. El validador debe identificar su autenticidad y evitar configuraciones sustitutas.
-4. Finanzas puede evaluar la transacción antes de firmar. Si otro gasto consumió la misma salida, hace falta reconstruir y volver a aprobar.
+## Qué garantiza cada parte
 
-## Cuándo elegir otra alternativa
-[Safe permite módulos para límites y operaciones periódicas](https://docs.safe.global/advanced/smart-account-modules). Para un cliente que mantiene toda su liquidez en una red compatible con el emisor, el costo de migrar podría superar la ventaja de eUTXO. Pedí una cotización de ambas rutas por el mismo monto neto y compará tiempo, custodia y recuperación.
+- **Contrato.** Identifica el activo, exige la firma y verifica el período, el acumulado, el destino de pago y la conservación del remanente. Cada presupuesto tiene su propia salida. Una política común admite el mes de Personal y la semana de Empresas.
+- **Servicio de Cardo.** Reconstruye la partida desde su asignación autorizada, separa titulares y asocia la orden a la tarjeta esperada. Una confirmación duplicada debe recuperar la orden original.
+- **Emisor.** La recarga y la compra se prueban mediante movimientos de tarjeta. Una transacción en Cardano acredita el paso de liquidación en esa red, pero no demuestra una compra ni la acreditación del emisor.
 
-## Costos del diseño
-Cada salida con tokens necesita un mínimo de ADA. Las comisiones de red y el colateral requieren gestión. Partir una partida en diez salidas independientes reduce conflictos locales, pero exige repartir también los límites. Diez salidas con el mismo tope completo multiplicarían la exposición.
+## Evidencia para el jurado
 
-> [!tip] La prueba para el jurado
-> Guardá una transacción válida y una variante que cambie el destino. Mostrá la diferencia de salidas, el resultado de cada evaluación y la permanencia del saldo. Compará desde el mismo estado inicial.
+Con Preprod, mostrar la referencia de la liberación confirmada y el cálculo del cupo. Comparar fuera del panel los tres controles de [[T08 - Aplicar el cupo semanal|T08]]. Con Aiken local, mostrar el resultado efectivo de las pruebas sin afirmar que se envió una operación. Sin validador, describir el comportamiento como simulación. En los tres casos la conversión se simula.
+
+## Qué falta medir
+
+[Safe admite límites y operaciones periódicas](https://docs.safe.global/advanced/smart-account-modules). La ventaja económica para una agencia que ya opera en otra red sigue abierta. Medir costo, tiempo hasta acreditar 1.000 netos y evidencia de recuperación con ambas rutas. Presupuestar los mínimos de ADA, el colateral y las comisiones. Los importes y horarios públicos pueden revelar patrones incluso bajo referencias opacas.
+
+Dos retiros que consuman la misma salida compiten. Para escalar, repartir cupos sin multiplicar el total o serializar por partida. Las reglas compartidas y la recuperación independiente se probarán después del hackatón.
 
 Consultá el [modelo eUTXO](https://developers.cardano.org/docs/get-started/technical-concepts/eutxo/), las [entradas de referencia](https://developers.cardano.org/docs/learn/core-concepts/transactions/) y los [activos nativos](https://developers.cardano.org/docs/developers/curriculum/native-tokens/overview/).
-
 
 ## Del planteo a la implementación
 

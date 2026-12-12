@@ -22,20 +22,25 @@ Distinguir el saldo disponible en el programa del capital recuperado en Cardano.
 
 ## Procedimiento
 
-Cerrar solicitudes nuevas de esa tarjeta. Verificar pendientes y comisiones. Solicitar la devolución disponible en sandbox y consultar el saldo resultante. Revisar el orden de devolución y congelamiento según la API.
+1. Recibir de T14 y T18 la titularidad, la tarjeta, el saldo, las reservas y los cargos pendientes. Detener nuevas solicitudes y verificar si quedan compras en vuelo o devoluciones por recibir.
+2. En sandbox autorizado y con saldo ficticio, ensayar el retorno del disponible y comprobar el saldo del programa. Según la [API de IziPay](https://izipay.me/api-docs/), para retirar una tarjeta se devuelve primero el saldo y luego se congela. El congelamiento de sandbox es simulado. Sin acceso autorizado, registrar el ensayo como simulación local.
+3. Comparar la posición por titular en tarjeta, programa y contrato de Cardano. Mantener la futura restitución a la wallet como un tramo separado con responsable, condiciones y evidencia exigida.
 
 ## Criterios de aceptación
 
-- [ ] La devolución incrementa el saldo del programa y reduce el de la tarjeta.
-- [ ] La tesorería de Cardano no cambia por esa llamada.
+- [ ] El retorno reduce la tarjeta y aumenta el saldo atribuible al mismo titular en el programa por el monto respaldado. No cambia Cardano ni el cupo de liberación.
+- [ ] No se confunden devolución de una compra, retorno al programa y retiro externo. Los cargos y remanentes se identifican aparte.
+- [ ] Sin confirmación suficiente, el caso queda en revisión, sin repetir la operación ni marcar la wallet como acreditada.
 
 ## Prueba de aceptación
 
-Comparar los tres saldos antes y después, registrar cargos o remanentes y marcar como pendiente cualquier salida posterior. El sandbox no valida el congelamiento real.
+En el caso local de T18, retornar 274 de la tarjeta de la agencia sin cargos ni reservas. Esperar tarjeta en cero, programa de la agencia incrementado en 274, 4.700 en su partida y Personal intacto. En otra ejecución, ocultar el comprobante o asignarlo a otro titular. Bloquear el cierre y abrir incidente. Si hay remanente técnico, registrarlo sin redondearlo a cero.
+
+**Variante Personal de piloto.** Tomar el escenario separado de T18, con 12 en la tarjeta. Retornar esos 12 al saldo del programa atribuible a Sofía. La tarjeta queda en cero. Verificar que siguen los 40 en la partida, 7 de gasto y 1 de cargo. La posición de la empresa no cambia. No registrar una restitución a la wallet sin su propio comprobante.
 
 ## Evidencia a guardar
 
-Comprobante de retorno y procedimiento para retirar del programa.
+Entregar a T27 los saldos por titular antes y después, referencias de retorno, remanentes, prueba de aislamiento y procedimiento de salida. Un simulador acredita el comportamiento previsto de Cardo. La protección contractual y la restitución real deben demostrarse por separado antes de habilitar fondos.
 
 > [!todo]- Registro de ejecución
 > - Fecha y responsable

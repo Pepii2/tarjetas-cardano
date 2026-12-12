@@ -16,7 +16,7 @@ depende:
 
 [[T00 - Ruta de trabajo|Ejecución]] / [[P9 - Extensiones por hitos y agentes|Extensiones por hitos y agentes]] / **T25** · Expansión
 
-Dar al agente capacidad de solicitar fondos sin acceso a credenciales de pago.
+Ensayar únicamente propuestas de gasto de un agente ficticio de Cardo Empresas. Se requiere un comprador y un caso concreto de T23. El equipo que desarrolla Cardo no recibe facultad para operar tarjetas.
 
 **Responsable sugerido** · Integración
 
@@ -24,20 +24,20 @@ Dar al agente capacidad de solicitar fondos sin acceso a credenciales de pago.
 
 ## Procedimiento
 
-Usar un agente simulado, una partida aislada y permisos revocables. Comparar cupo diario de liberación y saldo ya disponible. Incluir importes en tránsito y reservas sin contarlos dos veces.
+Usar una partida aislada y una delegación revocable. Reutilizar la lógica acumulativa de T08 en una ventana diaria UTC específica de esta prueba. Calcular por separado el cupo bruto restante y la exposición neta. Incluir tránsito y reservas sin contarlos dos veces. Si los datos están desactualizados, detener la propuesta. Una persona revisa y autoriza en el simulador. El modelo no recibe credenciales.
 
 ## Criterios de aceptación
 
-- [ ] Con saldo 40 y exposición máxima 50, se permite como máximo una recarga adicional de 10 antes de ajustes por comisiones.
+- [ ] Con saldo 40 y exposición máxima 50, el neto adicional es como máximo 10. El bruto, incluidos costos, debe caber en el cupo de liberación restante.
 - [ ] Una solicitud revocada o repetida no produce otra orden.
 
 ## Prueba de aceptación
 
-Probar saldo 40 más 10 en tránsito. La siguiente solicitud debe dejar exposición en 50 y no emitir orden adicional. Registrar por separado el límite de consumo del emisor.
+Probar saldo 40 más 10 en tránsito. La siguiente solicitud debe dejar exposición en 50 y no emitir orden adicional. Sin tránsito, pedir 10 netos con 1 de costo y solo 10 de cupo bruto. Rechazar esa cotización porque exige 11. Revocar el permiso durante la espera y comprobar que la confirmación posterior queda invalidada.
 
 ## Evidencia a guardar
 
-Resultados por caso y confirmación del proveedor antes de una prueba real.
+Entregar a Producto propuestas, intervenciones humanas, exposición máxima y motivo de cada rechazo. Mantener desactivada la ejecución real hasta contar con autorización específica del proveedor, revisión del nuevo alcance y decisión independiente en [[T28 - Decidir si se opera con fondos|T28]].
 
 > [!todo]- Registro de ejecución
 > - Fecha y responsable

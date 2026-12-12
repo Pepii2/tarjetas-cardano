@@ -1,6 +1,17 @@
 import { Marked } from 'marked'
+import { createHash } from 'node:crypto'
 import { readFileSync, readdirSync } from 'node:fs'
 import { basename, dirname, join } from 'node:path'
+
+const charter = '02 - Compañía/Cardo/Acta fundacional de Cardo v1.0.md'
+const charterHash = '0c64c066c6f7dd1d448715e81c243986aeb61fb398a8879a1c4a5e04aa5cda2d'
+
+export function verifyCharter(markdown) {
+  const digest = createHash('sha256').update(markdown.replaceAll('\r\n', '\n')).digest('hex')
+  if (digest !== charterHash) {
+    throw Error('El acta fundacional de Cardo v1.0 fue alterada. Conservá el original y registrá el cambio en un acta posterior.')
+  }
+}
 
 export const escape = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;')
   .replaceAll('>', '&gt;').replaceAll('"', '&quot;')
@@ -58,7 +69,10 @@ function render(note, byName) {
     }],
     renderer: {
       html({ text }) { return escape(text) },
-      image({ text }) { return escape(text) },
+      image({ href, text }) {
+        if (href === 'cardo.png') return '<img src="/cardo.png" width="76" alt="Cactus de Cardo">'
+        return escape(text)
+      },
       link({ href, tokens }) {
         const label = this.parser.parseInline(tokens)
         if (!/^https?:\/\//i.test(href)) return label
@@ -81,6 +95,7 @@ function render(note, byName) {
 }
 
 export function loadVault() {
+  verifyCharter(readFileSync(join('vault', charter), 'utf8'))
   const paths = readdirSync('vault', { recursive: true })
     .filter(path => path.endsWith('.md') && !path.split(/[\\/]/).some(part => part.startsWith('.')))
     .sort((a,b) => a.localeCompare(b,'es',{ numeric:true }))

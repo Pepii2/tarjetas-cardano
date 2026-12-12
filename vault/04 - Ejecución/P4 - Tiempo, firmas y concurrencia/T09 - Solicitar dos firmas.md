@@ -14,7 +14,7 @@ depende:
 
 [[T00 - Ruta de trabajo|Ejecución]] / [[P4 - Tiempo, firmas y concurrencia|Tiempo, firmas y concurrencia]] / **T09** · Demo ampliada
 
-Exigir dos aprobadores distintos para liberar más de 500 en Desarrollo.
+Extensión empresarial posterior a las 12 horas. Evitar que fraccionar un retiro eluda la segunda firma. Esta condición corresponde a Empresas.
 
 **Responsable sugerido** · Contratos
 
@@ -22,20 +22,20 @@ Exigir dos aprobadores distintos para liberar más de 500 en Desarrollo.
 
 ## Procedimiento
 
-Construir un cuerpo estable por 1.500 y presentarlo a ambos firmantes. Verificar pertenencia y firmas distintas. Invalidar la ronda al cambiar monto, destino, entrada o ventana.
+Crear un escenario aparte con tope 2.000 y umbral reforzado 1.000. El acumulado resultante determina el número de firmas. Exigir dos firmantes autorizados distintos sobre el mismo cuerpo al superar el umbral. Recalcular y volver a firmar si cambia entrada, ventana, monto o destino.
 
 ## Criterios de aceptación
 
-- [ ] Una firma alcanza para 500. Para 501 hacen falta dos.
-- [ ] Repetir la misma firma no suma y una firma vieja no habilita el nuevo cuerpo.
+- [ ] Tras liberar 600, otra solicitud de 400 alcanza exactamente el umbral y admite una firma. Otra de 600 desde la misma base exige dos.
+- [ ] Repetir una clave no suma. El máximo absoluto de 1.000 de la demo sigue bloqueando un acumulado de 1.200 incluso con dos firmas.
 
 ## Prueba de aceptación
 
-Intentar liberar 1.500 con un firmante y después con ambos sobre el mismo cuerpo. Solo el segundo intento deja una sucesora de 1.500.
+Evaluar las variantes de forma independiente. En el caso con tope 2.000, probar el segundo retiro de 600 con una firma, otra duplicada y dos distintas. Solo el último autoriza llegar a 1.200. Compartir la evidencia con T27 y T28 para Empresas.
 
 ## Evidencia a guardar
 
-Identificador del cuerpo, número de claves distintas y resultado, sin credenciales.
+Identificador del cuerpo, importe acumulado, máximo, umbral y resultados sin credenciales.
 
 > [!todo]- Registro de ejecución
 > - Fecha y responsable

@@ -12,7 +12,7 @@ depende: []
 
 [[T00 - Ruta de trabajo|Ejecución]] / [[P2 - Aplicación y contratos de datos|Aplicación y contratos de datos]] / **T04** · Demo
 
-Mostrar a cada usuario únicamente las partidas de su organización.
+Separar el espacio personal de Sofía de su rol de aprobadora en la agencia. Un colaborador solo puede solicitar dentro de la agencia.
 
 **Responsable sugerido** · Backend
 
@@ -20,20 +20,20 @@ Mostrar a cada usuario únicamente las partidas de su organización.
 
 ## Procedimiento
 
-Crear empresas ficticias A y B con partidas de nombres iguales. Asignar un solicitante y dos aprobadores a A. Resolver membresías en servidor y aplicar el alcance a consultas, firmas y exportaciones.
+Ingeniería B prepara sesiones ficticias y tarjetas opacas con los casos de [[P2 - Aplicación y contratos de datos|P2]]. Resolver en servidor la relación entre actor, espacio activo, presupuesto, permiso y tarjeta antes de consultar o registrar una orden. En el cambio de espacio descartar respuestas pendientes del contexto anterior.
 
 ## Criterios de aceptación
 
-- [ ] El solicitante de A puede pedir fondos de su partida.
-- [ ] Una referencia de B no produce lectura, firma ni orden desde A.
+- [ ] Sofía ve sus suscripciones en Personal y la campaña en Empresas. El colaborador no puede aprobar ni consultar Personal.
+- [ ] Usar la tarjeta p01 desde Empresas o la e01 desde Personal no revela saldos ni inicia recargas.
 
 ## Prueba de aceptación
 
-Abrir con sesión A el enlace interno de una partida de B. La aplicación debe negar la operación sin revelar su saldo. Revisar que no se creó una orden.
+Con ambas sesiones abiertas solicitar una operación válida, cambiar de perfil y repetir con referencias cruzadas. Verificar acceso denegado, cero órdenes nuevas y cero llamadas al emisor para los intentos cruzados. Una respuesta tardía de Personal no debe aparecer en Empresas.
 
 ## Evidencia a guardar
 
-Matriz rol por acción y resultado de ambas organizaciones.
+Matriz de permisos por sesión y conteos de órdenes antes y después. El selector de demostración no acredita autenticación de producción.
 
 > [!todo]- Registro de ejecución
 > - Fecha y responsable

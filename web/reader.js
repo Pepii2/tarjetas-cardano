@@ -62,7 +62,7 @@ function openNote(n, push = true, hash = '') {
   reader.innerHTML = n.article
   reader.scrollTop = n.scroll || 0
   if (hash) document.getElementById(hash.slice(1))?.scrollIntoView()
-  document.title = n.title + ' | Tarjetas Cardano'
+  document.title = n.title + ' | Cardo'
   if (push && location.pathname+location.hash !== n.url+hash) history.pushState(null,'',n.url+hash)
   markFavorite()
   graph.select(n)

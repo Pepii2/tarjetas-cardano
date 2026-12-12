@@ -13,7 +13,7 @@ depende:
 
 [[T00 - Ruta de trabajo|Ejecución]] / [[P3 - Validador de presupuestos en Aiken|Validador de presupuestos en Aiken]] / **T07** · Demo
 
-Mover capital a un destino permitido sin debilitar la política.
+Validar las salidas parciales de 20 para Personal y 300 para Empresas sin cambiar las condiciones del remanente.
 
 **Responsable sugerido** · Contratos
 
@@ -21,20 +21,20 @@ Mover capital a un destino permitido sin debilitar la política.
 
 ## Procedimiento
 
-Construir el caso válido y variantes aisladas. Validar el activo correcto, la cantidad efectiva enviada al destinatario, una sucesora única y la conservación de identidad y reglas. Separar el ADA de gastos.
+A construye y evalúa los dos contextos de P3. Si hay Preprod, prioriza la operación empresarial y registra por perfil la inclusión observada. Entrega a B la entrada, la salida de pago y la sucesora inequívocas. B puede adelantar el circuito local con P2.
 
 ## Criterios de aceptación
 
-- [ ] Después de liberar 300 quedan 4.700 y el acumulado marca 300.
-- [ ] Cambiar el destino, reducir el remanente o relajar la política invalida la operación.
+- [ ] Personal conserva 40 con acumulado 20 y cupo 40. Empresas conserva 4.700 con acumulado 300 y cupo 700.
+- [ ] Cambiar por separado el destino, el activo, el remanente o la política impide aceptar esa variante.
 
 ## Prueba de aceptación
 
-Ejecutar `aiken check` en el proyecto de validadores cuando exista. Las pruebas de modificación deben pasar al detectar los rechazos. Enviar únicamente la variante válida a Preprod.
+Ejecutar `aiken check` en el proyecto del validador cuando exista y comprobar que los casos negativos fallan por la regla prevista. Solo enviar los casos válidos a Preprod. Sin validador, registrar que las respuestas de ejemplo son un prototipo y dejar la comprobación técnica pendiente.
 
 ## Evidencia a guardar
 
-Resultado de evaluación de cada variante y salida confirmada.
+Para cada perfil, resultados, versión del validador y referencias de P2. Reservar la sucesora de 4.700 para los controles sin envío de T08.
 
 > [!todo]- Registro de ejecución
 > - Fecha y responsable

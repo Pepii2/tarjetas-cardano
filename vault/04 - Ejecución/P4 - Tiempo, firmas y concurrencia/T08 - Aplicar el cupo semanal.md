@@ -13,7 +13,7 @@ depende:
 
 [[T00 - Ruta de trabajo|Ejecución]] / [[P4 - Tiempo, firmas y concurrencia|Tiempo, firmas y concurrencia]] / **T08** · Demo
 
-Impedir que se liberen más de 1.000 en la misma semana.
+Demostrar que una agencia con saldo de 4.700 y cupo semanal restante de 700 no puede liberar otros 900.
 
 **Responsable sugerido** · Contratos
 
@@ -21,20 +21,20 @@ Impedir que se liberen más de 1.000 en la misma semana.
 
 ## Procedimiento
 
-Usar un intervalo contenido en la semana UTC. Derivar el nuevo acumulado desde la salida anterior. Especificar que el servicio programado prepara el retiro y que la red verifica su validez.
+A utiliza la sucesora empresarial de T07, real o reconstruida para Aiken local. Preparar los controles de P3 con la misma entrada, ventana, destino y firmante. Ajustar pago, remanente y acumulado en cada variante. Evaluar fuera de la interfaz sin enviar las operaciones.
 
 ## Criterios de aceptación
 
-- [ ] Con 300 usados, 700 se aceptan y 701 se rechazan en estados iniciales idénticos.
-- [ ] Una ventana que atraviesa el cambio de semana se rechaza.
+- [ ] La variante 700 pasa. Las de 701 y 900 superan el tope por 1 y 200 respectivamente, con saldo suficiente.
+- [ ] El panel conserva 4.700 y 700 de cupo, sin segunda recarga ni cambio en Personal. Una ventana que cruza el cierre se rechaza en una prueba independiente.
 
 ## Prueba de aceptación
 
-Probar 900 adicionales contra la sucesora de 4.700 desde el evaluador externo. Debe fallar. Repetir en la semana siguiente con intervalo válido y verificar que quedan 100 de cupo.
+Ejecutar `aiken check` en el proyecto del validador y revisar las tres expectativas junto al contexto utilizado. Si fallan todas, identificar la condición común antes de atribuir el rechazo al cupo. Una simulación sin validador deja la prueba pendiente.
 
 ## Evidencia a guardar
 
-Matriz de bordes con tiempos UTC y resultado de cada validación.
+Resultados de 700, 701 y 900 sobre el mismo estado identificado, referencia temporal UTC, modo de prueba y contador de recargas sin cambios.
 
 > [!todo]- Registro de ejecución
 > - Fecha y responsable

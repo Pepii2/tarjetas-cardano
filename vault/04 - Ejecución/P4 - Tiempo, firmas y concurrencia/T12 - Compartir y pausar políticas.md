@@ -14,7 +14,7 @@ depende:
 
 [[T00 - Ruta de trabajo|Ejecución]] / [[P4 - Tiempo, firmas y concurrencia|Tiempo, firmas y concurrencia]] / **T12** · Piloto
 
-Detener nuevas liberaciones de dos partidas sin bloquear el rescate acordado.
+Prueba de piloto. Pausar las nuevas liberaciones de dos partidas de la misma agencia sin afectar a Personal ni bloquear el rescate.
 
 **Responsable sugerido** · Contratos
 
@@ -22,20 +22,22 @@ Detener nuevas liberaciones de dos partidas sin bloquear el rescate acordado.
 
 ## Procedimiento
 
-Proteger la salida de configuración con una identidad verificable y gobernanza de cambios. Referenciarla desde ambas partidas. Invalidar transacciones preparadas que dependían de una versión consumida.
+Crear una segunda partida empresarial solo para este ejercicio. Proteger la configuración de la empresa con identidad verificable y gobernanza autorizada. Preparar dos solicitudes y cambiar la versión de política. Las órdenes ya confirmadas se concilian bajo su versión original.
 
 ## Criterios de aceptación
 
-- [ ] Ambas partidas respetan la pausa y rechazan una configuración sustituta.
-- [ ] La vía de salida vencida conserva las garantías acordadas.
+- [ ] La pausa se aplica a las dos partidas de la agencia. Se rechazan la versión sustituida y una copia sin identidad válida.
+- [ ] La partida personal sigue bajo sus propias reglas. Al vencer, el rescate de la empresa conserva las garantías acordadas.
 
 ## Prueba de aceptación
 
-Cambiar a pausa después de preparar una solicitud. Intentar confirmar con la política vieja y con una copia sin identidad válida. Ambas deben fallar.
+Evaluar ambas solicitudes anteriores a la pausa y una nueva operación de Personal. Esperar dos rechazos empresariales y una autorización personal válida. Ensayar además el rescate vencido con la pausa vigente.
+
+**Variante Personal para T27.** En otro escenario, pausar solo la partida personal. Rechazar una orden personal aún sin ejecutar y conservar el rescate autorizado al vencer. La agencia debe poder operar con su propia política. Para evaluar Personal basta probar el alcance de su pausa, el aislamiento y la recuperación. La política compartida de dos campañas pertenece a la prueba empresarial.
 
 ## Evidencia a guardar
 
-Versiones de política, firmantes requeridos y resultados de pausa y rescate.
+Versiones, referencias de las tres partidas, firma exigida y resultado de cada operación.
 
 > [!todo]- Registro de ejecución
 > - Fecha y responsable

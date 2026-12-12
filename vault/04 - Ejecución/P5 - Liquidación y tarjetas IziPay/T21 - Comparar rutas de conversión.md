@@ -22,20 +22,24 @@ Elegir una ruta sostenible para acreditar el mismo neto en dos escenarios.
 
 ## Procedimiento
 
-Solicitar cotización por lote y por reserva prefinanciada. Incluir tiempos de confirmación, quema, intercambio, envío y acreditación. Calcular exposición máxima con una reposición demorada y responsable de cada transferencia.
+1. Usar costos y límites de T01 y T03. Comparar la vía habitual del cliente con una vía desde USDCx a través de un tercero habilitado que entregue un activo aceptado por el programa. Toda ruta debe financiarla su titular. Presuponer USD 0 de anticipos de Cardo.
+2. Para Empresas comparar una recarga de 1.000 netos con dos de 500 netos. En Personal calcular el neto alcanzable con 20 brutos y el costo total para cubrir la renovación. Distinguir emisión, conversión, red, carga, cargos por compra, impuestos y deudas anteriores cuando correspondan.
+3. Identificar por tramo contraparte, activo, red, demora, redondeo, vigencia, cobertura de desvíos y devolución. Tomar el vencimiento más temprano de la cotización y la autorización. Un lote exige atribución por titular, desglose de costos y demora máxima.
+4. Actualizar el resultado económico de [[N4 - Ingresos y economía por cliente|N4]] con los costos que finalmente asuma Cardo. Conservar como hipótesis los cargos sin evidencia.
 
 ## Criterios de aceptación
 
-- [ ] Cada tramo tiene contraparte, activo, red, cargo y salida alternativa.
-- [ ] El análisis incluye qué ocurre si la cotización vence a mitad del recorrido.
+- [ ] Se compara el mismo importe neto empresarial en condiciones equivalentes. La cotización personal muestra cualquier faltante ante la renovación.
+- [ ] La ruta indica quién asume un desvío y cómo recuperar una entrega fallida. Sin evidencia de precio o plazo, no se ofrece una garantía.
+- [ ] Antes de una liberación, una oferta vencida exige recotizar y repetir aprobaciones. Después de liberar, una incidencia mantiene la orden en revisión hasta encontrar acreditación o restitución.
 
 ## Prueba de aceptación
 
-Reconstruir desde el neto objetivo de 1.000 hasta el bruto requerido. Si falta un precio, mostrar el tramo pendiente y abstenerse de cotizarlo como garantizado.
+Comprobar el ejemplo del [[Cardo - Plan financiero|plan financiero]] con tasa ficticia de 1 % y 1 fijo por recarga. Una carga exige 1.011,12 y dos exigen 1.012,14 en total. Con la misma tasa de control, 20 brutos dejan 18,80 netos antes de cargos adicionales. Este ensayo de tarifas es independiente del simulador de P6. Retirar la cotización de un tramo o exigir un adelanto de Cardo y verificar que la ruta queda pendiente o descartada.
 
 ## Evidencia a guardar
 
-Comparativa fechada con costo efectivo, vigencia y liquidez requerida.
+Pasar a T28 una comparación fechada por modalidad, cotizaciones vigentes, tiempo de disponibilidad, neto, exposición, margen actualizado y recomendación de ruta o bloqueo. La ficha no autoriza conversiones ni movimientos reales.
 
 > [!todo]- Registro de ejecución
 > - Fecha y responsable

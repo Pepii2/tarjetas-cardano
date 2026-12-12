@@ -14,7 +14,7 @@ depende:
 
 [[T00 - Ruta de trabajo|Ejecución]] / [[P2 - Aplicación y contratos de datos|Aplicación y contratos de datos]] / **T19** · Demo
 
-Permitir que un CFO rastree una liberación sin abrir herramientas técnicas.
+Una sola vista debe permitir a Sofía seguir sus suscripciones y aprobar una campaña sin mezclar el dinero de ambos espacios.
 
 **Responsable sugerido** · Producto
 
@@ -22,20 +22,23 @@ Permitir que un CFO rastree una liberación sin abrir herramientas técnicas.
 
 ## Procedimiento
 
-Mostrar organización, saldo protegido, margen semanal, tránsito, neto acreditado y gasto final. Agregar detalle de comisiones, estado, próxima acción y referencias enmascaradas. Rotular siempre el entorno de prueba.
+B y Producto empiezan con `snapshot` de [[P2 - Aplicación y contratos de datos|P2]] sin esperar la integración. Mostrar el selector «Personal · Mis suscripciones» y «Empresas · Campaña», titular, tarjeta enmascarada, período UTC y hora local, saldo en partida, cupo, tránsito y saldo de tarjeta. Antes de aprobar, exponer bruto, cargos y neto estimado si se conocen. Después usar solo resultados observados. Para cerrar la ficha conectar T08 y T17.
+
+En cada espacio empezar sin tarjeta. Mostrar **Crear tarjeta**, progreso, consulta de emisión pendiente y tarjeta emitida según [[T13 - Emitir una tarjeta en sandbox|T13]]. Si ya existe, recuperar su estado sin volver a crearla. Una tarjeta pendiente no permite cargar. Después de la compra de prueba, releer historial y saldo.
 
 ## Criterios de aceptación
 
-- [ ] La pantalla diferencia 4.700 de saldo y 700 de cupo semanal.
-- [ ] Al rechazar 900 conserva los saldos y explica el exceso de 200.
+- [ ] Personal muestra 60 al inicio y 40 de cupo tras liberar 20. El ejemplo con costo 1 avisa que falta 1 para la renovación prevista de 20. Nunca registra esa previsión como compra.
+- [ ] Empresas identifica al solicitante y muestra 4.700 en la partida y 700 de cupo. Pedir 900 excede el cupo por 200. El rechazo no borra la recarga empresarial ya acreditada.
+- [ ] En cada perfil se identifican origen de la prueba, entorno de tarjeta y conversión simulada. Una diferencia de 1 se mantiene visible y el estado incierto ofrece revisión sin segundo envío.
 
 ## Prueba de aceptación
 
-Recorrer estado vacío, espera, éxito, rechazo y revisión. Comprobar que un usuario puede identificar el responsable del siguiente paso en cada caso.
+Recorrer vacío, espera, éxito, rechazo y revisión en ambos espacios. Volver a Personal con una respuesta tardía de la agencia y confirmar que se conserva el estado personal. Pedir a un observador que distinga cupo, saldo neto y próxima acción.
 
 ## Evidencia a guardar
 
-Capturas depuradas y resultado de la prueba con un observador.
+Dos capturas depuradas, resultado del control cruzado y respuestas del observador para T29.
 
 > [!todo]- Registro de ejecución
 > - Fecha y responsable
@@ -44,4 +47,4 @@ Capturas depuradas y resultado de la prueba con un observador.
 > - Referencia sin datos sensibles
 > - Desvíos o próximos pasos
 
-**Habilita** · [[T22 - Ensayar los tres minutos|Ensayar los tres minutos]]
+**Habilita** · [[T29 - Ensayar Personal y Empresas|Ensayar Personal y Empresas]]

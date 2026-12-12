@@ -4,27 +4,44 @@ tags:
 - pb/vision
 aliases:
 - Corazón del proyecto
-estado: Propuesta
+estado: Inicio
 ---
 
-# Programmable Budgets
+# Cardo
 
-> [!abstract] Tesorería programable para empresas
-> Finanzas define cuánto puede liberar cada equipo. Cardano verifica la salida del capital y la plataforma sigue la recarga hasta el cierre de la tarjeta.
+> [!abstract] Vos decidís cuánto llega a tu tarjeta o a la de tu equipo.
+> **Cardo Personal** separa el presupuesto mensual de tus suscripciones. **Cardo Empresas** permite delegar una campaña con un cupo semanal. El cactus identifica a Cardo. Elegimos Cardano para verificar cuánto puede salir de cada presupuesto.
+
+**[[H0 - Hackatón Cardo|Hackatón · El MVP de 12 horas]]** · [[H6 - Revisión entre socios|Revisar entre los tres]] · [[H1 - Decisiones del CEO|Decisiones del CEO]]
+
+[[Cardo - Guía de ejecución|Preparar al escuadrón de desarrollo]] · [[P1 - Secuencia de implementación|Las 12 horas]] · [[T00 - Ruta de trabajo|Las 29 tareas]] · [[Tablero de tareas.base|Tablero]]
+
+**[[Acta fundacional de Cardo v1.0|Abrir las 100 preguntas y respuestas del acta fundacional]]**
+
+La v1.0 del 12 de diciembre de 2026 es la base del proyecto. Conservamos 70 decisiones, 11 hipótesis y 19 puntos por confirmar. Para cambiar una respuesta se añade un acta posterior. Ante diferencias con la propuesta original, prevalece el acta.
+
+## Cuatro planes de Cardo
+
+- [[Cardo - Plan de emprendimiento|Emprendimiento]] · Tres fundadores y 90 días para validar la empresa.
+- [[Cardo - Plan técnico|Técnica]] · Dos tarjetas, una regla y 12 horas de desarrollo.
+- [[Cardo - Plan financiero|Finanzas]] · Precios de prueba, costos y condiciones para operar en Argentina.
+- [[Cardo - Plan de marketing|Marketing]] · Pitch de tres minutos y primeras veinte entrevistas.
+
+## Mapa de trabajo
 
 **01 · Visión**   /   [[N0 - La compañía|Compañía]]   /   [[P0 - Plan de implementación|Implementación]]   /   [[T00 - Ruta de trabajo|Ejecución]]
 
 Abrí el [[Mapa del proyecto.canvas|Mapa visual]] para recorrer las decisiones por tema o el [[Tablero de tareas.base|Tablero]] para ver el trabajo pendiente.
 
-## Elegí un recorrido
+## Por dónde seguir
 
 - **Tengo una reunión con un cliente.** [[N1 - Pitch y demostración|Pitch y demostración]] → [[N2 - Cliente y proceso de venta|Cliente y proceso de venta]] → [[N4 - Ingresos y economía por cliente|Ingresos y economía por cliente]].
 - **Quiero defender la elección de Cardano.** [[N6 - Por qué Cardano|Por qué Cardano]] → [[P3 - Validador de presupuestos en Aiken|Validador de presupuestos en Aiken]] → [[T07 - Liberar 300 y proteger el remanente|Liberar 300 y proteger el remanente]].
 - **Vamos a construir la demo.** [[P1 - Secuencia de implementación|Secuencia de implementación]] → [[T00 - Ruta de trabajo|Ejecución]] → [[P8 - Ensayo del hackatón y piloto|Ensayo del hackatón y piloto]].
 - **Necesito saber qué falta para operar.** [[N7 - Proveedor y condiciones de salida|Proveedor y condiciones de salida]] → [[P5 - Liquidación y tarjetas IziPay|Liquidación y tarjetas IziPay]] → [[T28 - Decidir si se opera con fondos|Decidir si se opera con fondos]].
 
-> [!important] Alcance actual
-> La propuesta original se conserva íntegra debajo. Sus escenarios de ingresos son hipotéticos. La demo prevista usa Cardano Preprod e IziPay Sandbox con conversión simulada. Una política de recarga limita lo que sale del contrato. El control de compras ya financiadas depende del emisor.
+> [!important] Archivo histórico a partir de acá
+> Conservamos la idea original íntegra. Para construir o vender, usá el acta y los cuatro planes vigentes. Cambiaron los precios, el alcance y el guion. La demo busca probar dos tarjetas, siempre con conversión simulada y sin fondos reales. El límite de Cardo se aplica a la liberación del presupuesto. Las compras posteriores dependen del emisor.
 
 ## Mensaje original
 

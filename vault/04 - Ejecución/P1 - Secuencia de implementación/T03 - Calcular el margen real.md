@@ -22,20 +22,23 @@ Saber si el precio cubre cada cliente bajo condiciones reales.
 
 ## Procedimiento
 
-Reemplazar las tasas ilustrativas de [[N4 - Ingresos y economía por cliente|Ingresos y economía por cliente]] por una cotización. Separar costos propios de importes trasladados. Modelar distintas cantidades de tarjetas y recargas por el mismo volumen.
+1. Cruzar la matriz de T01 con los cierres y renovaciones de T02. Preparar una fila por titular y mes utilizando [[N4 - Ingresos y economía por cliente|las fórmulas de N4]]. Marcar como hipótesis toda cifra sin medición.
+2. Calcular la contribución a USD 4 por titular y USD 99 por organización. Mantener 0 % de comisión propia sobre volumen. Separar la emisión, las recargas y los demás costos del proveedor de los ingresos del software.
+3. Comparar el mismo volumen con diferente número de tarjetas y recargas. Registrar qué costos acepta el cliente y cuáles quedarían a cargo de Cardo. Pasar a T21 el máximo absorbible y recalcular al recibir la ruta cotizada.
 
 ## Criterios de aceptación
 
-- [ ] Los ingresos excluyen el capital procesado y las devoluciones pactadas.
-- [ ] La comparación muestra margen, neto recibido y costo total para el cliente.
+- [ ] Cada línea informa costo mensual total para el cliente, contribución, margen, costo de adquisición y plazo de recupero o motivo por el que no se pudo calcular.
+- [ ] La recomendación distingue margen positivo para evaluar piloto y objetivo de crecimiento de al menos 60 % con recupero en hasta tres meses.
+- [ ] Si el costo incierto puede eliminar el margen, la decisión sigue pendiente hasta recibir evidencia. Ningún piloto habilita dinero real por esta ficha.
 
 ## Prueba de aceptación
 
-Reproducir primero USD 149 menos 20 fijos y 100 variables. Deben quedar 29 de contribución. Después variar el volumen y buscar dónde cambia el signo.
+Con las hipótesis del [[Cardo - Plan financiero|plan financiero]], reproducir USD 2,50 y 79 de contribución. Absorber un 1 % de 300 y 10.000 debe llevarlas a −0,50 y −21. Verificar el límite de 60 % con 0,10 extra en Personal y el incumplimiento con 0,11. Con cero ventas pagas no presentar un costo de adquisición igual a cero.
 
 ## Evidencia a guardar
 
-Tabla con fuente de cada tarifa y recomendación de precio.
+Pasar a T21 la ficha por producto, fecha de corte, versión de precios, hipótesis, sensibilidad y límites. Entregar al fundador una recomendación por línea y el dato pendiente que podría modificarla.
 
 > [!todo]- Registro de ejecución
 > - Fecha y responsable

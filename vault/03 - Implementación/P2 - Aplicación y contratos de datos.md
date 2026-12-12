@@ -9,28 +9,97 @@ estado: Propuesta
 
 [[00 - Programmable Budgets|Inicio]] / [[P0 - Plan de implementación|Implementación]] / **P2**
 
-**Límite de confianza.** El navegador propone una operación. El servidor comprueba la pertenencia a la empresa, calcula el estado y arma la transacción. La wallet muestra el cuerpo a firmar. El validador impone las reglas sobre la salida consumida. Solo una salida confirmada habilita al proceso de liquidación.
+**Contrato de integración P2 v1 para las 12 horas.** Ingeniería A entrega los casos de validación. Ingeniería B prepara el servidor y la vista sobre estos mismos datos. Producto ensaya con las respuestas de ejemplo. Cada equipo puede empezar en paralelo. Las dependencias de las fichas indican qué integrar antes de cerrarlas.
 
-## Modelo mínimo propuesto
-| Entidad | Identidad y datos centrales | Regla |
+## Datos de prueba compartidos
+
+Sofía figura como titular de Personal y aprobadora de la agencia. Un empleado de la agencia solo puede solicitar. La empresa usa dinero propio. Partir de dos espacios sin tarjeta y dos partidas con acumulado cero. Las referencias de la tabla corresponden al estado tras emitir. El cambio de espacio conserva cada historia.
+
+| Campo | Personal | Empresas |
 |---|---|---|
-| Organización y membresía | organization_id, user_id, rol | La membresía se resuelve en el servidor |
-| Presupuesto | budget_id, organización, activo, política, out_ref | Una salida vigente por partida en el MVP |
-| Liberación | release_id, solicitud, monto bruto, destino, hash del cuerpo | Cambiar el cuerpo invalida las firmas anteriores |
-| Orden | release_id, card_ref, topup_id, estado | Una sola orden inicial por liberación |
-| Evento | proveedor, entorno, event_id, transaction_id | Entregas distintas pueden actualizar una misma compra |
-| Asiento | operación, moneda, cuenta, importe entero | Débitos y créditos balancean por moneda |
+| `spaceId` | personal | empresas |
+| `budgetId` | suscripciones | campana |
+| `cardRef` | p01 | e01 |
+| `releaseId` de ejemplo | r-p-20 | r-e-300 |
+| `period` | month | week |
+| `initialMinor` | 6000 | 500000 |
+| `limitMinor` | 6000 | 100000 |
+| `grossMinor` | 2000 | 30000 |
+| `remainingMinor` tras liberar | 4000 | 470000 |
+| `availableMinor` tras liberar | 4000 | 70000 |
 
-## Interfaz interna propuesta
-Usar POST /budgets para construir una asignación y POST /budgets/{id}/releases para preparar una liberación. El cliente aporta la partida, una referencia de tarjeta, importe entero en unidades mínimas y una clave de operación. El servidor deriva organización y usuario de la sesión. Una repetición idéntica devuelve el registro existente. La misma clave con otro importe da conflicto.
+Todos los campos terminados en `Minor` son enteros en centésimos de la unidad ficticia. El panel divide por 100 al mostrar. El adaptador del activo controla su propia escala y rechaza pérdidas de precisión. tADA se contabiliza aparte. Los identificadores de ejemplo viven en la prueba local. Al repetirla, usá un escenario limpio o referencias nuevas. Conservá las referencias originales para el ensayo de duplicados.
 
-POST /releases/{id}/signatures recibe firmas sobre el mismo cuerpo. GET /releases/{id} muestra el estado, las firmas faltantes y los identificadores disponibles. Una salida obsoleta exige reconstrucción y nuevas firmas. El backend no debe poder firmar por los directores.
+## Antes de la primera carga
 
-## Recorrido de pantalla
-Finanzas ve disponible, comprometido, en tránsito y acreditado por separado. Al abrir una solicitud aparecen importe bruto, neto esperado, comisión, límite restante, ventana y destino enmascarado. Si vence, se ofrece reconstruirla. Si la recarga es incierta, se muestra en revisión y se bloquea el segundo envío.
+B agrega la operación lógica `issueCard` para [[T13 - Emitir una tarjeta en sandbox|T13]]. Antes de emitir, `cardRef` y `cardBalanceMinor` son `null` y `cardStatus = NONE`. El servidor recibe espacio y solicitud, resuelve el titular y conserva un identificador estable. Acepta `ISSUING`, `ISSUED`, `REVIEW` o `FAILED` como estados internos, separados del estado de una recarga. Solo `ISSUED` permite iniciar una carga. Exponer el alias y la terminación enmascarada, nunca la respuesta completa del proveedor.
 
-Ver [[P3 - Validador de presupuestos en Aiken|Validador de presupuestos en Aiken]] para los datos públicos y [[P6 - Libro contable y conciliación|Libro contable y conciliación]] para los movimientos del libro.
+Para el hackatón, `cardMode = sandbox` con `proofMode = prototype` identifica presupuesto simulado y tarjeta de prueba del proveedor. Un resultado de Aiken se etiqueta por separado y solo para el caso evaluado. Guardar la correlación interna que une espacio, intención, tarjeta y evidencia. **Conversión simulada** permanece visible aun con ambos entornos disponibles.
 
+## Intercambio entre equipos
+
+Son operaciones lógicas de la demo. El equipo elige funciones o rutas internas. Ninguna de estas interfaces está desplegada.
+
+1. **Servidor · `prepare`.** Recibe `spaceId, budgetId, cardRef, grossMinor, requestId`. Resuelve actor y permisos en sesión. Fija `releaseId, sourceRef, assetId, destination, signer, startUtc, endUtc, usedMinor, limitMinor` y saldo de entrada. La misma solicitud autorizada con idéntico cuerpo recupera el registro. Una clave repetida con otro cuerpo da conflicto.
+2. **Validador · `evaluate`.** A arma el contexto de [[P3 - Validador de presupuestos en Aiken|P3]]. Entrega a B el identificador de prueba, resultado, motivo verificable y valores previstos. `ALLOWED` permite continuar. `CAP_EXCEEDED`, `INVALID_WINDOW`, `INVALID_OUTPUT` y `UNAUTHORIZED` impiden avanzar. Un fallo de red es `UNAVAILABLE`. Son códigos internos. Mapear el motivo solo si se comprobó. Evaluar nunca crea una recarga.
+3. **Servidor · `confirm`.** El servidor verifica el origen de la evidencia y la coteja con la intención. No confía en un booleano del navegador. Distingue `sourceRef` (entrada autorizada), `paymentRef` (salida enviada a liquidación) y `nextRef` (remanente protegido). Guarda un único movimiento y una orden por red y salida de pago, según [[P5 - Liquidación y tarjetas IziPay|P5]]. Una evaluación de control jamás llama a esta operación.
+4. **Panel · `snapshot`.** Lee por espacio autorizado los importes del presupuesto y el resultado del proveedor. El servicio calcula cupo y saldo. La vista diferencia `PENDING`, `CREDITED`, `REVIEW` y `REJECTED`, muestra origen de prueba y mantiene importes desconocidos en `null`. Ver [[P6 - Libro contable y conciliación|P6]] para el cierre.
+
+## Ejemplos de integración sin red
+
+Resultado de control para el rechazo empresarial. `sourceRef` coincide con el remanente de la recarga anterior. Las pruebas de 700 y 701 repiten el contexto con 70000 y 70100 centésimos. Se conservan los saldos y la orden de 300. En ningún control se crean referencias de pago.
+
+```json
+{
+  "caseId": "e-900", "spaceId": "empresas", "budgetId": "campana",
+  "proofMode": "prototype", "sourceRef": "sim:e:1:1",
+  "grossMinor": 90000, "usedMinor": 30000, "limitMinor": 100000,
+  "decision": "CAP_EXCEEDED", "excessMinor": 20000
+}
+```
+
+El libro recibe la orden identificada por `orderId` y su titular. Devuelve un cierre con hora de corte `asOfUtc`, importe de partida, cargo, acreditación, movimiento y diferencia. El estado de la recarga y el del cierre se mantienen separados. Si el saldo observado cae de 264 a 263 sin otro comprobante, queda `status = CREDITED`, `differenceMinor = 100` y `reconciliation = REVIEW`.
+
+Respuesta ilustrativa de Empresas después de la compra. Son referencias locales, sin hash ni comprobante del proveedor. En la ejecución Preprod cada referencia real tiene forma `txHash#índice`.
+
+```json
+{
+  "spaceId": "empresas", "budgetId": "campana", "cardRef": "e01",
+  "releaseId": "r-e-300", "proofMode": "prototype",
+  "cardMode": "simulator", "conversionSimulated": true,
+  "sourceRef": "sim:e:0", "paymentRef": "sim:e:1:0", "nextRef": "sim:e:1:1",
+  "orderId": "sim:order:e", "asOfUtc": "2026-12-12T15:00:00Z",
+  "initialMinor": 500000, "limitMinor": 100000, "usedMinor": 30000,
+  "grossMinor": 30000, "remainingMinor": 470000, "availableMinor": 70000,
+  "status": "CREDITED", "topupId": "sim:top:e", "transactionId": "sim:buy:e",
+  "feeMinor": 600, "netMinor": 29400, "cardBalanceMinor": 26400,
+  "spentMinor": 3000, "differenceMinor": 0, "reconciliation": "MATCHED"
+}
+```
+
+Resultado de Personal al mismo corte ilustrativo. La próxima renovación de 2000 no es una compra realizada. En ambos perfiles el simulador rotula los cargos como ilustrativos. En sandbox utilizar los datos que realmente devuelve el proveedor.
+
+```json
+{
+  "spaceId": "personal", "budgetId": "suscripciones", "cardRef": "p01",
+  "releaseId": "r-p-20", "proofMode": "prototype",
+  "cardMode": "simulator", "conversionSimulated": true,
+  "sourceRef": "sim:p:0", "paymentRef": "sim:p:1:0", "nextRef": "sim:p:1:1",
+  "orderId": "sim:order:p", "asOfUtc": "2026-12-12T15:00:00Z",
+  "initialMinor": 6000, "limitMinor": 6000, "usedMinor": 2000,
+  "grossMinor": 2000, "remainingMinor": 4000, "availableMinor": 4000,
+  "status": "CREDITED", "topupId": "sim:top:p", "transactionId": null,
+  "feeMinor": 100, "netMinor": 1900, "cardBalanceMinor": 1900,
+  "spentMinor": 0, "differenceMinor": 0, "reconciliation": "MATCHED"
+}
+```
+
+## Qué evidencia admite la integración
+
+- `proofMode = preprod` requiere transacción incluida y verificada. `aiken_local` identifica pruebas ejecutadas del validador sin envío. `prototype` identifica comportamiento representado sin validador.
+- `cardMode = sandbox` identifica actividad de prueba autorizada. `simulator` utiliza datos locales. Mostrar **Conversión simulada** en ambos. La reproducción de evidencia anterior debe llevar fecha y rótulo.
+- En modo local se puede generar una confirmación sintética identificada como simulación para ensayar el circuito. Nunca usarla como prueba de red. Si se prueba sandbox por separado, mostrarlo como ensayo independiente.
+- Mantener las referencias del proveedor en el servidor. En la vista mostrar solo alias, últimos cuatro dígitos y referencias depuradas. Un intento de cruce de espacios se rechaza antes de consultar el saldo.
 
 ## Fichas de ejecución
 

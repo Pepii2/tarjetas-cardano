@@ -1,6 +1,9 @@
 {
 	"nodes":[
-		{"id":"4813494d137e1631","type":"text","x":-250,"y":-270,"width":500,"height":150,"color":"6","text":"## 01  ·  [[00 - Programmable Budgets|Programmable Budgets]]\n\nDel presupuesto aprobado al gasto conciliado.\nAbrí una nota para explorar sus dependencias."},
+		{"id":"cc31bc4085329a26","type":"text","x":330,"y":-540,"width":405,"height":210,"color":"6","text":"### [[H0 - Hackatón Cardo|Hackatón · Cardo en 12 horas]]\n\n- [[H1 - Decisiones del CEO|Qué priorizar y qué recortar]]\n- [[H2 - Técnica del MVP|Prueba independiente en Aiken]]\n- [[H6 - Revisión entre socios|Revisión entre los tres socios]]"},
+		{"id":"4813494d137e1631","type":"text","x":-250,"y":-270,"width":500,"height":150,"color":"6","text":"## 01  ·  [[00 - Programmable Budgets|Cardo]]\n\nPersonal y Empresas · Un solo motor de presupuestos.\n[[Acta fundacional de Cardo v1.0|Acta v1.0 · 100 preguntas y respuestas]]"},
+		{"id":"53e157ac1a10fd8e","type":"text","x":-250,"y":-540,"width":500,"height":210,"color":"4","text":"### Planes de Cardo\n\n- [[Cardo - Plan de emprendimiento|Emprendimiento · primeros 90 días]]\n- [[Cardo - Plan técnico|Técnica · hackatón de 12 horas]]\n- [[Cardo - Plan financiero|Finanzas · precios y margen]]\n- [[Cardo - Plan de marketing|Marketing · pitch y pilotos]]"},
+		{"id":"ea7232b88b081c01","type":"text","x":330,"y":-270,"width":405,"height":170,"color":"4","text":"### [[Cardo - Guía de ejecución|Guía del escuadrón]]\n\n- [[P1 - Secuencia de implementación|Reloj de 12 horas]]\n- [[P2 - Aplicación y contratos de datos|Datos compartidos]]\n- [[Tablero de tareas.base|Tablero de las 29 fichas]]"},
 		{"id":"8ce86a6ae65d3692","type":"text","x":-640,"y":-40,"width":360,"height":100,"color":"2","text":"## 02  ·  [[N0 - La compañía|Compañía]]\n\nQué compra el cliente"},
 		{"id":"f42d38c6240e4bcc","type":"text","x":-640,"y":120,"width":360,"height":160,"color":"2","text":"### Venta\n\n- [[N1 - Pitch y demostración|Pitch y demostración]]\n- [[N2 - Cliente y proceso de venta|Cliente y proceso de venta]]"},
 		{"id":"b79f477f6d435116","type":"text","x":-640,"y":330,"width":360,"height":160,"color":"2","text":"### Negocio\n\n- [[N3 - Compañía y responsabilidades|Compañía y responsabilidades]]\n- [[N4 - Ingresos y economía por cliente|Ingresos y economía por cliente]]"},
@@ -15,9 +18,12 @@
 		{"id":"3fb8cc1315a76758","type":"text","x":280,"y":120,"width":360,"height":160,"color":"4","text":"### Validar\n\n- [[T01 - Validar el programa de IziPay|Validar el programa de IziPay]]\n- [[T02 - Entrevistar al comprador|Entrevistar al comprador]]\n- [[T03 - Calcular el margen real|Calcular el margen real]]"},
 		{"id":"deae2d4d75857c10","type":"text","x":280,"y":330,"width":360,"height":160,"color":"4","text":"### Construir\n\n- [[T06 - Distribuir la tesorería de prueba|Distribuir la tesorería de prueba]]\n- [[T07 - Liberar 300 y proteger el remanente|Liberar 300 y proteger el remanente]]\n- [[T08 - Aplicar el cupo semanal|Aplicar el cupo semanal]]"},
 		{"id":"8e2de3335023201f","type":"text","x":280,"y":540,"width":360,"height":160,"color":"4","text":"### Conciliar\n\n- [[T14 - Conectar la liberación con la recarga|Conectar la liberación con la recarga]]\n- [[T16 - Registrar compras y eventos|Registrar compras y eventos]]\n- [[T17 - Cerrar el libro de Marketing|Cerrar el libro de Marketing]]"},
-		{"id":"7c96eb02cc9750d6","type":"text","x":280,"y":750,"width":360,"height":160,"color":"4","text":"### Demostrar y decidir\n\n- [[T22 - Ensayar los tres minutos|Ensayar los tres minutos]]\n- [[T23 - Validar un cierre con el cliente|Validar un cierre con el cliente]]\n- [[T28 - Decidir si se opera con fondos|Decidir si se opera con fondos]]"}
+		{"id":"7c96eb02cc9750d6","type":"text","x":280,"y":750,"width":360,"height":220,"color":"4","text":"### Demostrar y decidir\n\n- [[T29 - Ensayar Personal y Empresas|Ensayar Personal y Empresas]]\n- [[T22 - Ensayar los tres minutos|Ensayar los tres minutos]]\n- [[T23 - Validar un cierre con el cliente|Validar demanda por producto]]\n- [[T28 - Decidir si se opera con fondos|Decidir si se opera con fondos]]"}
 	],
 	"edges":[
+		{"id":"e88c99e147a7e7dc","fromNode":"53e157ac1a10fd8e","fromSide":"right","toNode":"cc31bc4085329a26","toSide":"left","toEnd":"arrow"},
+		{"id":"89690aafbac509bd","fromNode":"cc31bc4085329a26","fromSide":"bottom","toNode":"ea7232b88b081c01","toSide":"top","toEnd":"arrow"},
+		{"id":"8cd764bd68fd4eed","fromNode":"4813494d137e1631","fromSide":"top","toNode":"53e157ac1a10fd8e","toSide":"bottom","toEnd":"arrow"},
 		{"id":"8573ac9aa680d0a2","fromNode":"4813494d137e1631","fromSide":"bottom","toNode":"8ce86a6ae65d3692","toSide":"top","toEnd":"arrow"},
 		{"id":"d6af5de27eb27199","fromNode":"8ce86a6ae65d3692","fromSide":"bottom","toNode":"f42d38c6240e4bcc","toSide":"top","toEnd":"arrow"},
 		{"id":"3e8bbb79dece004f","fromNode":"f42d38c6240e4bcc","fromSide":"bottom","toNode":"b79f477f6d435116","toSide":"top","toEnd":"arrow"},
@@ -28,7 +34,8 @@
 		{"id":"61e96467b6ebeac7","fromNode":"2842de9d43a98b53","fromSide":"bottom","toNode":"fbeae7c18667b698","toSide":"top","toEnd":"arrow"},
 		{"id":"d2a64625c652cfd2","fromNode":"fbeae7c18667b698","fromSide":"bottom","toNode":"acbbb742c7524cec","toSide":"top","toEnd":"arrow"},
 		{"id":"2bfa5fb29abfcd5b","fromNode":"acbbb742c7524cec","fromSide":"bottom","toNode":"9f9853b3f1344419","toSide":"top","toEnd":"arrow"},
-		{"id":"72b9c31d8b319a2d","fromNode":"4813494d137e1631","fromSide":"bottom","toNode":"f67ab10ad4e4c531","toSide":"top","toEnd":"arrow"},
+		{"id":"72b9c31d8b319a2d","fromNode":"4813494d137e1631","fromSide":"right","toNode":"ea7232b88b081c01","toSide":"left","toEnd":"arrow"},
+		{"id":"8060117833ee3d8b","fromNode":"ea7232b88b081c01","fromSide":"bottom","toNode":"f67ab10ad4e4c531","toSide":"top","toEnd":"arrow"},
 		{"id":"a14d1f6628b73e54","fromNode":"f67ab10ad4e4c531","fromSide":"bottom","toNode":"3fb8cc1315a76758","toSide":"top","toEnd":"arrow"},
 		{"id":"94e57780d8d27c91","fromNode":"3fb8cc1315a76758","fromSide":"bottom","toNode":"deae2d4d75857c10","toSide":"top","toEnd":"arrow"},
 		{"id":"395836be7d9170e5","fromNode":"deae2d4d75857c10","fromSide":"bottom","toNode":"8e2de3335023201f","toSide":"top","toEnd":"arrow"},

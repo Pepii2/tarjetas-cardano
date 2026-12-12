@@ -33,7 +33,23 @@ main{position:relative;isolation:isolate;overflow:hidden;background:radial-gradi
 main:before{content:"";position:absolute;inset:0;z-index:-1;background:url('/stars.svg');opacity:.62}
 header,footer,.bar,.note-actions,.meta,.meta a,#tabs,#tabs>div,.zoom,#legend{display:flex;align-items:center}
 header,footer{position:absolute;z-index:1;left:26px;right:22px;justify-content:space-between;pointer-events:none}
-header{top:22px}
+header{top:22px;gap:10px;container-type:inline-size}
+header a{display:flex;align-items:center;gap:5px;height:34px;border-radius:8px;padding:0 10px;font-size:13px;font-weight:600;pointer-events:auto;white-space:nowrap}
+header a .i{width:16px;height:16px}
+.repo{margin-left:auto;color:var(--text)}
+.repo .i{width:14px;height:14px}
+.download{background:var(--tint);color:var(--purple);border:1px solid color-mix(in srgb,var(--purple) 25%,transparent)}
+.download b{font-weight:inherit}
+.download:hover{border-color:var(--purple);text-decoration:none}
+@container (max-width:480px){
+  header a{padding:0 6px}
+  .repo .i,.download b{display:none}
+}
+@container (max-width:315px){
+  header a{padding:0 4px;font-size:12px}
+  header div strong{font-size:14px}
+  header div small{gap:4px;font-size:10px}
+}
 header strong{font-size:21px;font-weight:600;color:var(--ink);letter-spacing:-.5px}
 header small{font-size:13px;color:var(--quiet);display:flex;align-items:center;gap:10px}
 header span{width:1px;height:12px;background:var(--stroke)}

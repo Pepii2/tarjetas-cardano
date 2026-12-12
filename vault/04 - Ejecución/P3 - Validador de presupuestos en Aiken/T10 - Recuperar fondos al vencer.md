@@ -13,7 +13,7 @@ depende:
 
 [[T00 - Ruta de trabajo|Ejecución]] / [[P3 - Validador de presupuestos en Aiken|Validador de presupuestos en Aiken]] / **T10** · Demo ampliada
 
-Permitir a la empresa recuperar el saldo sin el backend del producto.
+Ampliación posterior al hackatón. Probar por separado la salida de la persona y de la agencia sin depender del servidor de Cardo.
 
 **Responsable sugerido** · Contratos
 
@@ -21,20 +21,20 @@ Permitir a la empresa recuperar el saldo sin el backend del producto.
 
 ## Procedimiento
 
-Preparar una partida con vencimiento breve y dirección fija. Entregar al segundo operador la referencia, script y parámetros públicos. Construir el rescate con la wallet autorizada en un cliente independiente.
+Preparar partidas descartables con vencimiento de presupuesto breve y destino fijo de cada titular. Distinguir vencimiento del presupuesto y cierre de la ventana de cupo. Entregar red, activo, referencia, validador, parámetros públicos y guía al operador designado.
 
 ## Criterios de aceptación
 
-- [ ] Antes de la fecha el rescate falla y después se permite al destino previsto.
-- [ ] El script rechaza otro destinatario y no deja una salida residual reutilizable.
+- [ ] Antes del vencimiento se rechaza el rescate. Después solo se admite el destino del titular con las firmas requeridas.
+- [ ] El rescate conserva el aislamiento de las partidas y no intenta recuperar el saldo ya enviado al emisor.
 
 ## Prueba de aceptación
 
-Usar la partida de 4.700 en una rama de ensayo separada. Con la aplicación detenida, verificar el retorno de 4.700 y contabilizar ADA aparte.
+En ensayos separados con Cardo apagado, recuperar 40 y 4.700 a sus respectivas direcciones de prueba desde un cliente independiente. Contrastar ambos saldos y contabilizar ADA aparte. Mantener intacta la partida del guion principal.
 
 ## Evidencia a guardar
 
-Comprobante del rescate e instrucciones reproducidas por otra persona.
+Dos comprobantes de rescate e instrucciones ejecutadas por otra persona.
 
 > [!todo]- Registro de ejecución
 > - Fecha y responsable

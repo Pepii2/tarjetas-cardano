@@ -27,10 +27,24 @@ views:
       - property: file.name
         direction: ASC
   - type: table
-    name: Hackatón
+    name: Hackatón · 12 horas
     filters:
       and:
-        - etapa == "Demo" || etapa == "Demo ampliada"
+        - etapa == "Demo"
+    order:
+      - file.name
+      - estado
+      - etapa
+      - rol
+      - depende
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: Ampliaciones
+    filters:
+      and:
+        - etapa == "Demo ampliada"
     order:
       - file.name
       - estado
@@ -45,6 +59,20 @@ views:
     filters:
       and:
         - etapa == "Piloto"
+    order:
+      - file.name
+      - estado
+      - etapa
+      - rol
+      - depende
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: Expansión
+    filters:
+      and:
+        - etapa == "Expansión"
     order:
       - file.name
       - estado

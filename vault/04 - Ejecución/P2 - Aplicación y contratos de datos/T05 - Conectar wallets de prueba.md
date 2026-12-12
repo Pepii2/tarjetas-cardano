@@ -12,7 +12,7 @@ depende: []
 
 [[T00 - Ruta de trabajo|Ejecución]] / [[P2 - Aplicación y contratos de datos|Aplicación y contratos de datos]] / **T05** · Demo
 
-Construir y firmar una operación sin custodiar claves de los usuarios.
+Definir durante la primera hora qué se puede demostrar en Preprod y qué se evaluará localmente.
 
 **Responsable sugerido** · Integración
 
@@ -20,20 +20,20 @@ Construir y firmar una operación sin custodiar claves de los usuarios.
 
 ## Procedimiento
 
-Elegir una wallet CIP-30, un SDK y un indexador para Preprod. Preparar fondos de prueba, ADA para gastos y dos firmantes independientes. Registrar la identidad del activo y rechazar redes inesperadas.
+Ingeniería A comprueba acceso a Aiken, una wallet de prueba, un SDK conocido y lectura de Preprod. Registrar activo, escala y tADA para mínimos, comisiones y colateral. Usar claves de prueba independientes para los titulares. Al mismo tiempo B y Producto arrancan con los datos de [[P2 - Aplicación y contratos de datos|P2]].
 
 ## Criterios de aceptación
 
-- [ ] Se muestran red, activo y dirección de prueba antes de firmar.
-- [ ] Cancelar la firma deja la partida anterior intacta.
+- [ ] Antes de firmar se identifican Preprod, activo y destino. Cancelar no crea una salida ni una orden.
+- [ ] Si falta red o wallet, A entrega a T06 los contextos de prueba locales. Si falta Aiken, informar que solo queda el prototipo.
 
 ## Prueba de aceptación
 
-Firmar una transferencia mínima de prueba y localizar su salida en el explorador de Preprod. Repetir cancelando antes de enviar y comprobar que no aparece otra salida.
+Con acceso de prueba, firmar una transferencia mínima y localizar su salida en Preprod. Cancelar una segunda solicitud y comprobar que no se ejecutó. Sin acceso, ejecutar una prueba local del validador si existe y registrar que la verificación de wallet sigue pendiente.
 
 ## Evidencia a guardar
 
-Versiones utilizadas, referencia pública de prueba y captura sin secretos.
+Versiones, modo de trabajo acordado, referencia pública si existe y pendientes del entorno. Excluir material de firma.
 
 > [!todo]- Registro de ejecución
 > - Fecha y responsable

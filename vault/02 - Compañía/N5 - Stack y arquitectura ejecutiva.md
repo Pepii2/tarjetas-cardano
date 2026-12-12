@@ -9,29 +9,30 @@ estado: Propuesta
 
 [[00 - Programmable Budgets|Inicio]] / [[N0 - La compañía|Compañía]] / **N5**
 
-**Elección inicial.** Una aplicación web, un servicio de negocio con procesos en segundo plano y una base transaccional. Para el hackatón conviene que el equipo pueda seguir una solicitud de punta a punta con un solo identificador.
+**Dos espacios, una aplicación de prueba.** Sofía aparta el presupuesto de sus suscripciones y autoriza una campaña de la agencia. El panel usa dos tarjetas enmascaradas y dos historiales. El servidor controla la relación de cada tarjeta con el titular de los fondos.
 
-| Función | Candidato | Qué prueba su elección |
+## Elección para las 12 horas
+
+| Necesidad | Decisión inicial | Criterio para sostenerla |
 |---|---|---|
-| Panel de Finanzas | Next.js y TypeScript | La wallet firma y el panel explica rechazo y saldo |
-| Reglas de la aplicación | Node.js y TypeScript | El servidor reconstruye cada transición sin confiar en la pantalla |
-| Historial y contabilidad | PostgreSQL | Dos entregas del mismo hecho producen un solo asiento |
-| Validación en cadena | Aiken | Una salida no autorizada falla al evaluarse directamente |
-| Construcción y firma | MeshJS o Lucid Evolution con wallet CIP-30 | Una sola biblioteca completa la prueba de dos firmas |
-| Lectura de red | Blockfrost como candidato | Se detecta la salida consumida y su sucesora en Preprod |
-| Tarjetas | IziPay Business Sandbox | Una recarga de prueba tiene movimiento conciliable |
+| Panel | Una vista web en TypeScript con dos plantillas | Recuperar el estado al alternar de espacio |
+| Reglas de aplicación | Servicio local de Node.js con sesión de prueba | Denegar cruces antes de consultar o recargar |
+| Persistencia | SQLite local si está disponible | Repetir una confirmación incluso tras reiniciar sin otra acreditación |
+| Presupuesto | Un validador Aiken para las dos ventanas | Ejecutar y explicar los controles positivo y negativo fuera del panel |
+| Cadena | Cardano Preprod, una wallet de prueba y un solo SDK conocido | Verificar entrada, pago y remanente con una inclusión observada |
+| Tarjetas | IziPay Sandbox autorizado. Simulador solo para ensayar | Crear las tarjetas en Cardo, verificar recargas, compra empresarial e historial |
 
-## Qué va a permanecer privado
-Mantener en PostgreSQL las organizaciones, los permisos de aplicación, los comprobantes y la relación entre persona y tarjeta. En Cardano usar referencias opacas, valores y condiciones indispensables. Los movimientos públicos pueden revelar patrones de gasto incluso sin nombres.
+Al comenzar, elegí el SDK que permita completar antes [[T05 - Conectar wallets de prueba|T05]]. Si Preprod no está disponible, conservá las pruebas locales de Aiken. Si solo hay interfaz, identificá el prototipo. El estado de la red y el del emisor se informan por separado.
 
-## Qué postergar
-Evitar microservicios separados para cada pantalla, un token comercial, un motor universal de reglas y dos SDK de Cardano a la vez. El primer hito necesita una política semanal, un destinatario autorizado y un historial verificable.
+## Cómo arrancan en paralelo
 
-## Prueba que decide el stack
-Usar el mismo presupuesto y la misma wallet para crear una salida, firmar una liberación, detectar un conflicto y mostrar el saldo actualizado. Anotar versión y resultado del candidato elegido en [[T05 - Conectar wallets de prueba|Conectar wallets de prueba]]. La selección sigue abierta hasta completar esa prueba.
+Ingeniería A usa los datos de [[P2 - Aplicación y contratos de datos|P2]] para probar las reglas. Ingeniería B utiliza los mismos casos locales para construir la vista, registrar una orden única y comparar movimientos. Producto prepara el relato y comprueba que se entienda la diferencia entre cupo y saldo de tarjeta. Integrar al llegar la evidencia de cada parte.
 
-La justificación técnica se desarrolla en [[N6 - Por qué Cardano|Por qué Cardano]]. El recorrido de los datos está en [[P2 - Aplicación y contratos de datos|Aplicación y contratos de datos]].
+El lector web de esta bóveda sirve para consultar el plan. La aplicación a construir necesita su propio servidor de prueba. Ninguna credencial, archivo con claves o respuesta completa del emisor debe quedar en notas públicas, navegador, capturas o registros.
 
+## Qué queda para el piloto
+
+Evaluar PostgreSQL para varios usuarios y procesamiento en segundo plano solo si lo requiere el volumen. Exigir aislamiento por titular, doble firma empresarial acumulada, recuperación y revisión independiente antes de operar. Ver [[Cardo - Plan técnico|cronograma técnico]] y [[N6 - Por qué Cardano|elección de red]].
 
 ## Del planteo a la implementación
 

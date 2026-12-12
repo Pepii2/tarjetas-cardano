@@ -14,7 +14,7 @@ depende:
 
 [[T00 - Ruta de trabajo|Ejecución]] / [[P4 - Tiempo, firmas y concurrencia|Tiempo, firmas y concurrencia]] / **T11** · Piloto
 
-Evitar que dos solicitudes contra la misma salida generen dos recargas incompatibles.
+Prueba de piloto. Evitar que dos solicitudes contra la misma salida generen recargas incompatibles.
 
 **Responsable sugerido** · Backend
 
@@ -22,20 +22,22 @@ Evitar que dos solicitudes contra la misma salida generen dos recargas incompati
 
 ## Procedimiento
 
-Crear dos solicitudes de 600 con el mismo out_ref, cupo 1.000 y acumulado cero. Al confirmar una, marcar la otra obsoleta. Releer estado y exigir nuevas firmas para cualquier reconstrucción.
+Usar una partida empresarial nueva con tope 1.000 y acumulado cero. Crear en sesiones sincronizadas dos solicitudes distintas de 600 sobre la misma `sourceRef`. Tras la primera confirmación, releer la entrada vigente y volver a evaluar la otra. Nunca reutilizar una firma de un cuerpo anterior.
 
 ## Criterios de aceptación
 
-- [ ] Solo una operación se confirma y genera trabajo de liquidación.
-- [ ] El nuevo límite disponible de 400 impide volver a enviar la segunda.
+- [ ] Solo una operación se confirma y genera una orden. La otra queda obsoleta y excede el cupo actualizado de 400.
+- [ ] La actividad empresarial mantiene intactos los saldos y las referencias personales.
 
 ## Prueba de aceptación
 
-Ejecutar ambas solicitudes desde dos sesiones sincronizadas. Verificar una sola orden, sin doble cargo, y un mensaje de saldo actualizado en la sesión que perdió.
+Contar órdenes, recargas y salidas confirmadas por cada referencia. La sesión que perdió debe mostrar el cambio de cupo antes de permitir una nueva solicitud. Repetir la confirmación ganadora para verificar también unicidad por salida de pago.
+
+**Variante Personal para T27.** En un caso separado, abrir dos sesiones de la titular con 60 iniciales. Ambas piden 35 sobre la misma entrada. Solo una se confirma y deja 25 de saldo y de cupo. La otra requiere una nueva solicitud. Repetir la confirmación ganadora conserva una sola orden. Esta prueba verifica concurrencia y aislamiento. El control que aísla el límite por sí solo es T08.
 
 ## Evidencia a guardar
 
-Cronología con ambas referencias y una acreditación.
+Cronología por sesión, referencia ganadora y única acreditación.
 
 > [!todo]- Registro de ejecución
 > - Fecha y responsable

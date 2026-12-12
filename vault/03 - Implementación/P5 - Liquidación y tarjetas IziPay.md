@@ -9,23 +9,38 @@ estado: Propuesta
 
 [[00 - Programmable Budgets|Inicio]] / [[P0 - Plan de implementación|Implementación]] / **P5**
 
-**Decisión para la demo.** El contrato mueve un activo de prueba a una dirección controlada para el ensayo. Otra operación independiente utiliza saldo ficticio de IziPay. Mostrar «Conversión simulada» en cada comprobante. En producción nadie debe asumir paridad, liquidez o velocidad sin cotización.
+**Dos circuitos de prueba.** Ingeniería B conecta una tarjeta personal y otra de la agencia con saldo de prueba o un simulador local. El tramo de conversión siempre se representa como **Conversión simulada**. No se mueven fondos reales ni se prefinancian órdenes con capital de Cardo.
 
-## Flujo propuesto
-1. Guardar una orden vinculada al identificador de liberación, salida, tarjeta y entorno. Esperar la política de confirmaciones definida para la red y el riesgo.
-2. Al confirmar, registrar en una misma transacción local el cambio de estado y el trabajo pendiente. Un proceso toma la orden y verifica que no exista acreditación previa.
-3. En sandbox, usar el saldo de prueba en POST /cards/{card_id}/topup. Guardar importe enviado, comisiones, neto, referencia y respuesta depurada.
-4. Si queda pendiente, consultar GET /topups/{topup_id} cuando esté disponible. Ante resultado desconocido sin identificador, conciliar con historial o soporte antes de repetir.
-5. Una acreditación confirmada pasa a [[P6 - Libro contable y conciliación|Libro contable y conciliación]]. Una diferencia queda abierta con antigüedad, importe y responsable.
+## Antes de integrar
 
-## Estados y reintentos
-Propuesta interna de camino normal: REQUESTED → APPROVED → ONCHAIN_CONFIRMED → TOPUP_PENDING → TOPUP_CREDITED → RECONCILED. Agregar REJECTED antes de transferir y REVIEW para incertidumbre posterior. Un error del proveedor jamás devuelve por sí solo fondos a la salida consumida.
+Tomá los dos juegos de [[P2 - Aplicación y contratos de datos|P2]]. Resolver en servidor la tarjeta asignada y conservarla durante toda la orden. Mostrar nombre del espacio, últimos dígitos, bruto, cargos y neto previsto cuando se pueda calcular. Si el neto es incierto, marcarlo como pendiente de confirmación.
 
-La [API Business](https://izipay.me/api-docs/) documenta diez minutos de idempotencia por clave y cuerpo para recargas. Conservar una restricción local permanente por orden. Una respuesta TOPUP_PENDING_REVIEW se investiga con el proveedor.
+Con acceso autorizado, usar exclusivamente la [API Business de prueba](https://izipay.me/api-docs/). Emitir dos tarjetas con `POST /cards/issue`, saldo ficticio y claves de operación distintas. Guardar la relación entre `cardRef` y el identificador del proveedor en servidor. No registrar respuestas completas ni credenciales. Sin acceso, avanzar con las tarjetas simuladas de P2 para ensayar. Mantener [[T13 - Emitir una tarjeta en sandbox|T13]] pendiente y la emisión como bloqueo del MVP. Si falta Preprod, usar la orden independiente de prueba de [[T14 - Conectar la liberación con la recarga|T14]].
 
-## Antes de operar con fondos
-Comparar una conversión por lote con una reserva operativa propia. Medir tiempo total y costo para el mismo neto. La conversión USDCx a USDC aún deja pendiente llegar al activo aceptado para la recarga. Las [condiciones del portal](https://usdcx.iog.io/docs/USDCx_portal_terms_of_use.pdf#page=1) indican de dos a cuatro horas en condiciones normales para la quema y liberación. Documentar quién asume variación, retraso y pérdida.
+## Una liberación, una orden de recarga
 
+1. Validar participación, rol, perfil, tarjeta, intención y salida de pago. En Preprod, verificar inclusión contra la red y contrastar activo, bruto, destino y cadena de sucesoras. Una evaluación local no prueba inclusión. Usar una referencia sintética en el circuito local, siempre separado del de red.
+2. Guardar la liberación y su orden en una transacción local. Exigir unicidad permanente por red, hash de transacción e índice de **salida de pago**. Para el simulador, usar su espacio de referencias aislado. No incluir la tarjeta en la clave de unicidad. Una tarjeta cambiada debe dar conflicto y jamás habilitar otro pago.
+3. Solo un proceso puede reclamar la orden para envío. Persistir clave estable, cuerpo y estado antes de llamar a `POST /cards/{card_id}/topup` con saldo de prueba. Un segundo proceso devuelve el estado existente. Si hubo una caída entre envío y registro, investigar antes de reintentar.
+4. `PENDING` mantiene tránsito. `CREDITED` reconoce la acreditación observada y su `topupId`. Sin respuesta cierta, pasar la orden a `REVIEW`. Si la acreditación se confirmó y el saldo posterior difiere, conservar `status = CREDITED` y usar `reconciliation = REVIEW` en el cierre. Consultar `GET /topups/{topup_id}` cuando se conozca el identificador. Si falta, comparar historial y saldo o elevar a Operaciones. El rechazo de política previo a la salida no crea una orden.
+5. Con saldo suficiente en Empresas, simular la compra de 30 mediante `POST /sandbox/transaction` y leer `GET /cards/{card_id}/transactions`. En local generar el mismo caso con identificador estable. Entregar el movimiento final depurado a [[P6 - Libro contable y conciliación|P6]]. En Personal mostrar la renovación prevista sin inventar una compra.
+
+> [!warning] Si se pierde la respuesta
+> La [API de IziPay](https://izipay.me/api-docs/) reconoce una recarga exitosa repetida con la misma clave y cuerpo dentro de diez minutos. Pasado ese plazo o con otro cuerpo puede crear una nueva. A los once minutos, consultar y conciliar. Una salida confirmada sigue en tránsito o en revisión hasta verificar acreditación o restitución.
+
+## Cómo repetir la prueba sin duplicar movimientos
+
+- **Ensayo de duplicados.** Reinyectar la confirmación original al servicio de Cardo y releer los eventos guardados. Debe mantenerse el contador de envíos al proveedor. No emitir otra compra ni recarga para comprobarlo.
+- **Ensayo desde cero.** Usar una copia limpia del escenario local o reproducir lo observado con fecha y rótulo. Reiniciar la interfaz no vacía una tarjeta de sandbox. Si se hace otro ensayo independiente en sandbox, registrar los saldos iniciales y usar referencias nuevas. La [documentación de idempotencia](https://izipay.me/api-docs/) también describe un rechazo por igual recarga desde saldo en la misma tarjeta dentro de 90 segundos. Ante ese rechazo, detenerse y revisar la primera operación.
+- **Traducción de importes.** Para `pay_currency = balance`, el adaptador convierte los 30.000 centésimos de la solicitud de Empresas en `amount = 300` en el sandbox. Usa `amount_on_card` para el neto y contrasta los cargos devueltos. En el historial, una compra de −30 representa una salida y se registra como 3.000 centésimos de gasto positivo en P2. Rechazar o investigar cualquier pérdida de precisión o moneda inesperada.
+
+## Criterio de integración
+
+Repetir la evidencia de cada salida deja una orden por tarjeta y un movimiento por hecho. Al solicitar 900 después de los 300, verificar que el contador de llamadas al emisor no crece. Si se perdió una respuesta, el panel conserva su referencia y responsable. La pantalla puede usar casos locales mientras falta una pieza, con la etiqueta correspondiente.
+
+## Antes del piloto
+
+Cotizar con un tercero habilitado la liquidación financiada por el titular. Comparar una carga de 1.000 con dos de 500 al mismo neto y verificar la restitución. La API pública admite saldo del programa y USDT en redes específicas. La [conversión USDCx a USDC](https://usdcx.iog.io/docs/USDCx_portal_terms_of_use.pdf#page=1) requiere un tramo adicional para obtener el activo de recarga. No está probada una conexión directa con Cardano. Los tiempos, comisiones y confirmaciones se acuerdan por ruta.
 
 ## Fichas de ejecución
 

@@ -1,9 +1,25 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readdirSync, readFileSync } from 'node:fs'
+import { verifyCharter } from './vault.mjs'
 
 const notes = JSON.parse(readFileSync('dist/index.json','utf8'))
 const paths = new Set(notes.map(n => n.url))
+
+test('el acta conserva las cien respuestas, su orden y la huella de la versión 1.0', () => {
+  const text = readFileSync('vault/02 - Compañía/Cardo/Acta fundacional de Cardo v1.0.md', 'utf8')
+  verifyCharter(text)
+  verifyCharter(text.replace(/\r?\n/g, '\r\n'))
+  assert.throws(() => verifyCharter(text + 'Cambio'), /alterada/)
+  const parts = text.split(/^### (\d+)\. /m)
+  assert.equal(parts.length, 201)
+  for (let n = 1; n <= 100; n++) {
+    assert.equal(parts[2*n-1], String(n))
+    assert.match(parts[2*n], /^\*\*(Decisión|Hipótesis|Por confirmar)\.\*\* \S/m)
+  }
+  const published = notes.find(n => n.id === 'acta-fundacional-de-cardo-v1-0')
+  assert.equal(published.article.match(/<h3 /g)?.length, 100)
+})
 
 test('cada nota y recurso tiene su página y sus enlaces se pueden abrir', () => {
   const files = readdirSync('vault',{recursive:true}).filter(f => /\.(md|canvas|base)$/.test(f) && !f.startsWith('.'))

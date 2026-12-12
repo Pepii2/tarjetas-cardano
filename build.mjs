@@ -1,4 +1,5 @@
 import { cpSync, mkdirSync, writeFileSync, readdirSync, rmSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
 import { loadVault, escape as esc } from './vault.mjs'
 
 const notes = loadVault()
@@ -32,14 +33,14 @@ function page(note) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>${esc(note.title)} | Tarjetas Cardano</title>
-<link rel="icon" href="/prisma.svg">
+<title>${esc(note.title)} | Cardo</title>
+<link rel="icon" href="/cardo.png">
 <link rel="stylesheet" href="/style.css">
 <script type="module" src="/reader.js"></script>
 </head>
 <body data-note="${note.id}">
 <nav aria-label="Panel de control">
-  <a href="/" title="Nota central"><img src="/prisma.svg" width="32" alt="Inicio"></a>
+  <a href="/" title="Nota central"><img src="/cardo.png" width="32" alt="Cardo, inicio"></a>
   ${button('orbit','Ver toda la galaxia','Orbit')}
   ${button('search','Buscar notas (Ctrl K)','Search')}
   ${button('files','Explorar carpetas','Folder')}
@@ -48,8 +49,10 @@ function page(note) {
   ${button('help','Cómo navegar','CircleHelp')}
 </nav>
 <main aria-label="Galaxia de notas">
-  <header><div><strong>Tarjetas Cardano</strong>
+  <header><div><strong>Cardo</strong>
     <small>${notes.length} nodos <span></span> ${edges} conexiones</small></div>
+    <a class="repo" href="https://github.com/Pepii2/tarjetas-cardano" target="_blank" rel="noopener noreferrer" aria-label="Ver repositorio en GitHub" title="Ver repositorio en GitHub">GitHub ${icon('ExternalLink')}</a>
+    <a class="download" href="/tarjetas-cardano.zip" download title="Descargar la bóveda completa de Obsidian" aria-label="Descargar la bóveda completa de Obsidian en ZIP">${icon('Download')}<b>Descargar</b> ZIP</a>
     ${button('panel','Mostrar u ocultar notas','PanelRight')}
   </header>
   <div id="canvas"></div>
@@ -90,6 +93,7 @@ for (const folder of readdirSync('dist/notas')) {
   if (/^[a-z0-9-]+$/.test(folder)) rmSync(`dist/notas/${folder}`, {recursive:true})
 }
 cpSync('web', 'dist', {recursive:true})
+cpSync('vault/02 - Compañía/Cardo/cardo.png', 'dist/cardo.png')
 for (const n of notes) {
   n.group = groups.indexOf(n.folder)
   n.category = n.url === '/' ? 'Nota central' : n.folder ? folderLabel(n.folder) : 'Recursos'
@@ -101,4 +105,6 @@ const index = notes.map(({title, url, folder, category, group, article, links, i
   title, url, id, folder, category, group, article, links: [...links]
 }))
 writeFileSync('dist/index.json', JSON.stringify(index))
+execFileSync(process.env.PYTHON || (process.platform === 'win32' ? 'python' : 'python3'),
+  ['archive.py'], { stdio:'inherit' })
 console.log(`${notes.length} notas, ${edges} conexiones. Inicio: ${notes[0].title}`)

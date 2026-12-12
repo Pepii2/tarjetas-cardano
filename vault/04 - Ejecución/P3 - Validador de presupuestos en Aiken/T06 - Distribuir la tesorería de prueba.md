@@ -13,7 +13,7 @@ depende:
 
 [[T00 - Ruta de trabajo|Ejecución]] / [[P3 - Validador de presupuestos en Aiken|Validador de presupuestos en Aiken]] / **T06** · Demo
 
-Crear tres presupuestos independientes a partir de una misma asignación.
+Preparar dos partidas aisladas con el mismo validador para una persona y una agencia. Cada una tiene origen, firmante y destino propios.
 
 **Responsable sugerido** · Contratos
 
@@ -21,20 +21,20 @@ Crear tres presupuestos independientes a partir de una misma asignación.
 
 ## Procedimiento
 
-Construir una transacción con 10.000 unidades de prueba. Reservar 5.000 para Marketing, 3.000 para Desarrollo y 2.000 para Agentes. Adjuntar límites, vencimientos y destino de rescate aprobados. Financiar mínimos y costos en ADA aparte.
+Ingeniería A crea los casos de [[P2 - Aplicación y contratos de datos|P2]]. Personal comienza con 60 y máximo mensual 60. Empresas comienza con 5.000 y máximo semanal 1.000. Fijar ventanas vigentes, acumulados en cero y datos ficticios. Usar asignaciones independientes. Si falta Preprod, construir contextos locales separados desde el inicio.
 
 ## Criterios de aceptación
 
-- [ ] Las tres salidas son identificables por hash e índice.
-- [ ] El total asignado es 10.000 y los metadatos no contienen identidades personales.
+- [ ] Cada partida identifica activo, saldo, firmante, ventana y máximo. La referencia de una no se admite como la otra.
+- [ ] En Preprod registrar las dos referencias iniciales y financiar el ADA técnico aparte. En local usar identificadores sintéticos sin presentarlos como confirmaciones.
 
 ## Prueba de aceptación
 
-Leer las tres salidas desde un segundo cliente y comparar activo, valor, dirección del script y datum con el manifiesto de asignación.
+Leer por separado cada partida desde el indexador si hay red o inspeccionar ambos contextos del evaluador local. Contrastar con la tabla de P2 y entregar a T07 las dos entradas. Nadie suma los saldos como una tesorería común.
 
 ## Evidencia a guardar
 
-Manifiesto de prueba y referencias de las tres salidas.
+Dos registros de asignación con modo de prueba, referencias, unidades y ventanas. Mantener datos personales fuera del datum.
 
 > [!todo]- Registro de ejecución
 > - Fecha y responsable

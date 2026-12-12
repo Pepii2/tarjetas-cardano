@@ -7,28 +7,27 @@ estado: Propuesta
 
 # Pitch y demostración
 
-[[00 - Programmable Budgets|Inicio]] / [[N0 - La compañía|Compañía]] / **N1**
-
-**Delegá un presupuesto sin entregar las llaves de la tesorería.** Esa es la frase de apertura para una empresa que ya tiene stablecoins.
+[[00 - Programmable Budgets|Inicio]] / [[N0 - La compañía|Compañía]] / **N1** · [[Cardo - Plan de marketing|Plan de marketing]]
 
 ## Pitch de 30 segundos
-Una agencia necesita financiar campañas de sus equipos sin adelantarles todo el presupuesto mensual. Con Programmable Budgets, Finanzas separa los fondos en Cardano, fija límites y autoriza qué parte puede salir cada semana. El equipo recibe saldo en una tarjeta virtual. Al cierre, Finanzas puede seguir cada liberación hasta la recarga y la compra. El saldo que quedó en el contrato tiene una vía de recuperación definida por la empresa.
 
-## Frente al jurado
-Abrí con una pregunta. «Si Marketing tiene 5.000 asignados, ¿quién impide que retire hoy el presupuesto de todo el mes?». Mostrá el saldo real de prueba, liberá 300 y pedí otros 900. Salí de la interfaz. Intentá validar esa segunda operación directamente contra el contrato. El límite semanal de 1.000 debería mantenerse y quedarían 4.700 en el presupuesto.
+> Sofía separa plata para sus suscripciones. Ahora dirige una agencia y necesita darle presupuesto a su equipo sin adelantarle todo el mes. Con Cardo, vos decidís cuánto llega a tu tarjeta o a la de tu equipo. Cada espacio tiene su propio saldo. ¿Por qué, si a la agencia le quedan 4.700, no puede cargar 900 esta semana? Vamos a verlo.
 
-Mostrá el identificador de la primera salida y el evento de compra del sandbox uno al lado del otro. Señalá en qué punto se simula la conversión. Cerrá con la vía de recuperación para el cliente y la invitación a probar un cierre semanal.
+Sofía es ficticia. Las cifras son unidades de prueba. Seguí el [[P8 - Ensayo del hackatón y piloto#Guion de ensayo|guion de tres minutos]] para adaptar cada afirmación a la evidencia disponible.
 
 ## Cómo responder objeciones
-- **¿Por qué no una planilla?** La planilla muestra la política. El validador puede impedir que salgan fondos por encima de ella incluso si alguien omite la interfaz.
-- **¿Qué pasa si el emisor cae?** La parte aún bloqueada conserva sus reglas. La parte transferida queda sujeta a liquidación, soporte y conciliación.
-- **¿Me garantizan que solo van a gastar en publicidad?** El alcance inicial limita cuánto sale. El proveedor tendría que confirmar el bloqueo preventivo por comercio.
+
+- **¿Por qué Cardano?** Queremos verificar el cupo fuera de la aplicación. Si hubo evaluación independiente, mostrá sus resultados. Si solo hay prototipo, explicá que falta esa prueba.
+- **¿La renovación está cubierta?** En el ejemplo personal se liberan 20 y se acreditan 19. Falta 1 para la renovación prevista de 20. El aviso permite decidir si cargar más.
+- **¿Pueden impedir una compra por rubro?** La regla limita cuánto puede salir del presupuesto. Restringir comercios necesita una capacidad del emisor aún por confirmar.
+- **¿Qué pasa si IziPay deja de operar?** La agencia conserva el historial y las reglas de la partida. El saldo ya transferido requiere un procedimiento de restitución pactado. El rescate independiente del remanente queda por probar.
+- **¿Ya puedo contratar la tarjeta?** Buscamos participantes para pruebas de software con importes ficticios. La emisión comercial se valida por separado para cada modalidad.
 
 ## Cierre en inglés
-> Give teams a weekly budget while the company keeps control of the remaining treasury. We enforce release limits on Cardano and reconcile approved funding with virtual card activity. Today we’re showing the contract on a test network and the card flow in a sandbox.
 
-Pasá a [[N2 - Cliente y proceso de venta|Cliente y proceso de venta]] para adaptar el discurso al comprador y a [[N4 - Ingresos y economía por cliente|Ingresos y economía por cliente]] para defender el precio.
+> Cardo lets you decide how much to load onto your own card or your team's card. We're testing two separate budgets with fictional funds. Conversion is simulated. We're looking for two agencies to replay their last campaign close and measure the time saved.
 
+Consultá [[N2 - Cliente y proceso de venta|quién decide la compra]] y [[N4 - Ingresos y economía por cliente|cómo defender el precio]].
 
 ## Del planteo a la implementación
 

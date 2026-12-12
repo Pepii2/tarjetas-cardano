@@ -20,20 +20,23 @@ Definir qué se puede vender y qué queda sujeto a un acuerdo adicional.
 
 ## Procedimiento
 
-Llevar la agenda de [[N7 - Proveedor y condiciones de salida|Proveedor y condiciones de salida]] a la reunión. Separar capacidades del sandbox, contrato B2B y comportamiento observado. Para cada país registrar quién emite, quién custodia, quién responde por el saldo y qué uso permite.
+1. Preparar la [[N7 - Proveedor y condiciones de salida|matriz de condiciones]] para Argentina. Identificar al titular personal y a la agencia con fondos propios por separado. Incluir vigencia y alcance de la evidencia. El agente entrega el borrador al fundador para cualquier contacto externo.
+2. Contrastar el acuerdo comercial, el permiso de sandbox y la observación técnica. Registrar las tres fuentes por separado. Una demostración local solo verifica la lógica de Cardo.
+3. Cotizar una recarga personal de 20 brutos y comparar una empresarial de 1.000 netos con dos de 500 netos. Identificar cargos mínimos, porcentaje, costo fijo, conversión y quién cubre los desvíos. Conservar «pendiente» si falta algún dato.
 
 ## Criterios de aceptación
 
-- [ ] Hay respuesta trazable sobre empleados, agentes y fondos de terceros.
-- [ ] La cotización separa emisión, recarga, red, devoluciones y cargos por compra.
+- [ ] La matriz cubre país, titulares, usos, verificación, contrapartes, separación de saldos, tarifas y salida. Identifica los casos excluidos.
+- [ ] Cada modalidad tiene un dictamen independiente y responsable. Un permiso personal no habilita Empresas.
+- [ ] Los conceptos pendientes impiden usar una tarifa como definitiva. La demo puede continuar sin esta validación.
 
 ## Prueba de aceptación
 
-Pedir el costo de dos recargas de 500 frente a una de 1.000. Un cargo fijo por operación debe aparecer dos veces en la primera opción.
+En un ejemplo con costo fijo por recarga deben computarse dos cargos fijos para dos operaciones y uno para la operación única. Si se elimina la evidencia de uso corporativo, Empresas vuelve a «pendiente» y no se propone operar con esa línea. Personal conserva su evaluación.
 
 ## Evidencia a guardar
 
-Matriz fechada de condiciones, dudas y responsable del seguimiento.
+Entregar a T03 y T21 una matriz fechada por producto con netos previstos, comprobantes de origen, faltantes y próxima revisión. Mantener contratos y precios confidenciales fuera de la web. T25 sigue condicionado a permiso específico para agentes.
 
 > [!todo]- Registro de ejecución
 > - Fecha y responsable
